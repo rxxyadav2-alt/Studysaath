@@ -1,7 +1,6 @@
 {
  "name": "StudySaath",
  "short_name": "StudySaath",
- "description": "Your Money. Your Study. Your Life.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
