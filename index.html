@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>StudySaath</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#0B1F3A"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="StudySaath">
+<meta name="claude:search" content="Clickable preview of a student life app. Track money, study time, home tuition, coaching, routine and reminders in Hindi or English. Navy and white phone layout with a floating bottom bar.">
+<style>
+:root{--bg:#F3F6FB;--card:#fff;--text:#0B1F3A;--muted:#5B6B82}
+:root[data-theme=dark]{--bg:#08111F;--card:#132238;--text:#F2F6FF;--muted:#9DAEC8;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,sans-serif}
+main{max-width:430px;margin:auto;padding:16px 16px 80px}
+.card{background:var(--card);border-radius:18px;padding:14px 18px;margin-bottom:12px;box-shadow:0 2px 8px #0002}
+.hero{background:#0B1F3A;color:#fff}.hero b{display:block;font-size:34px;color:#22C58B}
+.m{color:var(--muted);font-size:13px}.hero .m{color:#B8C7E0}.big{font-size:22px;font-weight:700}
+button,input,select{font:inherit;width:100%;padding:12px;border-radius:10px;border:1px solid #8884;background:var(--card);color:var(--text);margin-bottom:8px}
+button{cursor:pointer}.p{background:#2F7DF6;color:#fff;border:0}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0B1F3A}
+nav button{background:none;border:0;color:#fff;margin:0;padding:18px 0;font-size:13px}nav .on{color:#22C58B;font-weight:700}
+.bar{height:6px;background:#8883;border-radius:4px;margin:3px 0 10px}.bar i{display:block;height:100%;background:#2F7DF6;border-radius:4px}
+.row{display:flex;gap:8px}
+
+body{overflow-x:hidden;min-height:100vh}
+#bg{position:fixed;inset:0 -60vw;z-index:-1;pointer-events:none;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+#bg i{position:absolute;width:75vw;max-width:360px;aspect-ratio:1;border-radius:50%;filter:blur(55px);opacity:.38}
+main{padding-bottom:120px;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s;touch-action:pan-y;min-height:100vh}
+.card{background:color-mix(in srgb,var(--card) 82%,transparent);border:1px solid #ffffff26;border-radius:22px;box-shadow:0 8px 24px #0b1f3a1f}
+.hero{background:linear-gradient(135deg,#0B1F3A,#163a72 65%,#0f5f63)}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px;flex:none}
+button{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:16px;transition:transform .15s}
+button:active{transform:scale(.96)}
+.p{background:linear-gradient(135deg,#2F7DF6,#1fae87)}
+.head{display:flex;align-items:center;gap:14px}
+.ic{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;flex:none;color:#fff;background:linear-gradient(135deg,var(--a,#2F7DF6),var(--b,#22C58B))}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}.grid button{flex-direction:column;margin:0;padding:14px 6px;font-size:13px}
+nav{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:420px;margin:auto;border-radius:40px;padding:6px;background:#0b1f3ad1;border:1px solid #ffffff30;box-shadow:0 12px 32px #0006;backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6)}
+nav button{flex:1;flex-direction:column;gap:3px;padding:9px 0;font-size:11px;position:relative;z-index:1;color:#b8c7e0;transition:color .3s}
+nav .on{color:#fff}nav .on svg{transform:translateY(-1px) scale(1.15)}nav svg{transition:transform .3s}
+#pill{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/5);border-radius:32px;background:linear-gradient(160deg,#ffffff55,#2F7DF680 50%,#22C58B66);border:1px solid #ffffff66;box-shadow:inset 0 2px 8px #fff6,0 0 18px #2f7df699;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .5s cubic-bezier(.34,1.45,.64,1)}
+#pill.go{animation:liquid .5s ease}
+@keyframes liquid{35%{scale:1.35 .84;filter:blur(2.5px)}70%{scale:.93 1.06;filter:blur(.5px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.head+.m{margin:8px 0}
+*{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input{-webkit-user-select:text;user-select:text}
+button:focus:not(:focus-visible){outline:0}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{display:flex;flex-direction:column;height:100dvh;min-height:0}
+#top{width:100%;flex:none;padding-bottom:8px}
+#app{flex:1;min-height:0;width:100%;max-width:none;padding:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;transition:none;touch-action:pan-x pan-y}
+#app::-webkit-scrollbar{display:none}
+#app>section{flex:0 0 100%;min-width:0;height:100%;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;padding:8px max(16px,calc(50% - 199px)) 110px}
+#bg{transition:none;will-change:transform}
+#bg i{filter:none;background:radial-gradient(circle,var(--c),transparent 68%)!important;opacity:.45}
+#pill{transition:none;backdrop-filter:none;-webkit-backdrop-filter:none;will-change:transform}
+nav,nav *{touch-action:none}nav{cursor:grab}nav svg{pointer-events:none}
+#top{max-width:430px;margin:auto;padding:12px 16px 0;display:flex;gap:8px;justify-content:flex-end}
+#top button{width:auto;margin:0;padding:8px 14px;border-radius:30px;font-size:13px}
+
+#toast{position:fixed;left:16px;right:16px;bottom:100px;max-width:380px;margin:auto;z-index:8;background:#0b1f3a;color:#fff;border:1px solid #ffffff40;border-radius:30px;padding:12px 18px;text-align:center;font-size:13px;opacity:0;pointer-events:none;transition:opacity .25s}
+#toast.show{opacity:1}
+#top{gap:6px!important;padding-left:10px!important;padding-right:10px!important}#top button{padding:8px 10px!important;margin:0;font-size:12px!important;gap:4px}#top button:disabled{opacity:.4}
+.seg{display:flex;gap:4px;background:#8882;border-radius:30px;padding:4px;margin-bottom:12px}.seg button{margin:0;border:0;background:none;border-radius:26px;padding:9px 2px;font-size:13px}.seg button.sel{background:#2F7DF6;color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chips button,.chips label{width:auto;margin:0;padding:8px 12px;font-size:13px;border:1px solid #8884;border-radius:30px}.chips button.sel{background:#0f9d6e;color:#fff}
+.chips input,label input{width:auto;margin:0 4px 0 0}label.f{display:block;font-size:13px;color:var(--muted);margin:4px 0}
+textarea{width:100%;height:110px;font:12px monospace;border-radius:12px;padding:10px;background:var(--card);color:var(--text);-webkit-user-select:text;user-select:text}
+.timer{font-size:40px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;margin:6px 0}
+.cols{display:flex;align-items:flex-end;gap:6px;height:110px}.cols div{flex:1;text-align:center;font-size:10px;color:var(--muted)}.cols i{display:block;background:linear-gradient(#22C58B,#2F7DF6);border-radius:6px 6px 0 0;min-height:2px;margin:2px 0}
+img.r{max-width:100%;border-radius:12px;margin-top:8px}
+#ring{position:fixed;inset:0;z-index:9;background:#0b1f3af2;color:#fff;display:none;flex-direction:column;justify-content:center;padding:30px;text-align:center}
+#top{padding-top:calc(12px + env(safe-area-inset-top))!important}
+</style></head><body>
+<div id="bg"><i style="left:55vw;top:-60px;--c:#2F7DF6"></i><i style="left:130vw;top:38%;--c:#22C58B"></i><i style="left:70vw;bottom:-40px;--c:#7B61FF"></i><i style="left:175vw;top:8%;--c:#2FC6F6"></i></div>
+<div id="top"></div>
+<main id="app"></main><nav id="nav"></nav>
+<div id="ring"></div>
+<script>
+const P={home:"M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10",family:"M9 11a4 4 0 100-8 4 4 0 000 8zM2 21v-1a6 6 0 0114 0v1M17 4a4 4 0 010 7M18 14a6 6 0 014 6v1",expense:"M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 8h6M9 12h6",borrow:"M12 3v12M7 10l5 5 5-5M4 21h16",lend:"M12 15V3M7 8l5-5 5 5M4 21h16",wallet:"M3 7a2 2 0 012-2h13v4M3 7v11a2 2 0 002 2h16V9H5a2 2 0 01-2-2zM16 14h2",save:"M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4",plus:"M12 5v14M5 12h14",edit:"M4 20h4L19 9l-4-4L4 16zM13 7l4 4",del:"M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14",repay:"M4 10a8 8 0 0114-4l2 2M20 3v5h-5M20 14a8 8 0 01-14 4l-2-2M4 21v-5h5",check:"M4 12l5 5L20 6",close:"M6 6l12 12M18 6L6 18",spark:"M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"};
+P.money=P.wallet;P.study="M12 6c-2-2-5-2-9-1v14c4-1 7-1 9 1 2-2 5-2 9-1V5c-4-1-7-1-9 1zM12 6v14";P.routine="M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2";P.profile="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0";
+P.sun="M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5";P.moon="M20 14A8 8 0 019.5 4 8 8 0 1020 14z";P.globe="M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18";P.bell="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4";
+P.undo="M9 5L4 10l5 5M4 10h10a6 6 0 010 12h-3";P.redo="M15 5l5 5-5 5M20 10H10a6 6 0 000 12h3";
+const ico=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const still=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
+const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+let cfg={name:"",cur:"₹",target:2,start:0,pomo:0,mode:"",fired:{}};
+try{Object.assign(cfg,JSON.parse(store("ssCfg"))||{})}catch(e){}
+let lang=store("ssLang")||"en",theme=store("ssTheme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");
+const L=(e,h)=>lang=="hi"?h:e;
+let data=[];try{data=JSON.parse(store("ss"))||[]}catch(e){}
+let nid=Math.max(0,...data.map(e=>e.id))+1,tab=0,fm=null,period="month",note="";
+const sub=["","family","study","routine",""];
+let seg={1:"FAMILY",2:"study",3:"ROUTINE"};
+const state=()=>JSON.stringify({d:data,s:[cfg.name,cfg.cur,cfg.target]});
+let snap=state(),past=[],future=[],warned=false;
+// history is kept even if the browser refuses storage
+function record(){const now=state();if(now===snap)return;past.push(snap);if(past.length>30)past.shift();future=[];snap=now}
+function persist(){
+ try{localStorage.setItem("ss",JSON.stringify(data))}catch(e){
+  try{localStorage.removeItem("ssHist");localStorage.setItem("ss",JSON.stringify(data))}catch(x){if(!warned){warned=true;toast(L("This browser is not saving data. It will be lost on reload.","यह ब्राउज़र डेटा सेव नहीं कर रहा। दोबारा खोलने पर मिट जाएगा।"))}return}
+ }
+ store("ssHist",JSON.stringify([past.slice(-10),future.slice(-10)]));
+}
+const save=()=>{record();persist();return true};
+const saveCfg=()=>{store("ssCfg",JSON.stringify(cfg));if(state()!==snap){record();persist()}};
+function toast(m){
+ let t=document.getElementById("toast");
+ if(!t){t=document.createElement("div");t.id="toast";t.setAttribute("role","status");document.body.appendChild(t)}
+ t.textContent=m;t.className="show";clearTimeout(t.timer);t.timer=setTimeout(()=>t.className="",2200);
+}
+// says what actually changed, since it may be on another tab
+function describe(a,b){
+ const A=JSON.parse(a),B=JSON.parse(b);A.d=A.d.map(clean);B.d=B.d.map(clean);const name=e=>e.type=="ATT"?L("Attendance","हाज़िरी"):e.type=="SESSION"?L("Study time","पढ़ाई का समय"):F[e.type]?L(F[e.type][0],F[e.type][1]):"";
+ const ma=new Map(A.d.map(e=>[e.id,e])),mb=new Map(B.d.map(e=>[e.id,e]));
+ const gone=A.d.filter(e=>!mb.has(e.id)),back=B.d.filter(e=>!ma.has(e.id)),mod=B.d.filter(e=>ma.has(e.id)&&JSON.stringify(ma.get(e.id))!==JSON.stringify(e));
+ const list=gone.length?gone:back.length?back:mod;
+ if(!list.length)return L("Setting changed back","सेटिंग बदली गई");
+ const e=list[0];return `${name(e)}${e.amt?" "+rs(e.amt):""}: ${gone.length?L("removed","हटाया"):back.length?L("brought back","वापस आया"):L("changed","बदला")}${list.length>1?` (+${list.length-1})`:""}`;
+}
+// inside an open form, undo and redo act on what you typed
+let form_={past:[],future:[],now:null,key:"",at:0};
+const fields=()=>[...app.children[tab].querySelectorAll("input:not([type=file]),select,textarea")];
+const read=()=>JSON.stringify(fields().map(x=>x.type=="checkbox"?x.checked:x.value));
+const formStart=()=>{form_={past:[],future:[],now:read(),key:"",at:0}};
+function formTrack(e){
+ if(!fm||!e.target.matches("input:not([type=file]),select"))return;
+ const now=read();if(now===form_.now)return;
+ const key=e.target.id||e.target.value,t=Date.now();
+ if(key!==form_.key||t-form_.at>700){form_.past.push(form_.now);form_.future=[]}
+ form_.now=now;form_.key=key;form_.at=t;
+}
+addEventListener("input",formTrack);addEventListener("change",formTrack);
+function travel(back){
+ const none=back?L("Nothing to undo","वापस करने को कुछ नहीं"):L("Nothing to redo","दोबारा करने को कुछ नहीं");
+ if(fm){
+  const from=back?form_.past:form_.future,to=back?form_.future:form_.past;
+  if(!from.length)return toast(none);
+  to.push(form_.now);form_.now=from.pop();form_.key="";
+  const v=JSON.parse(form_.now);fields().forEach((x,i)=>{if(x.type=="checkbox")x.checked=v[i];else x.value=v[i]});
+  return;
+ }
+ const from=back?past:future,to=back?future:past;
+ if(!from.length)return toast(none);
+ const old=snap;to.push(snap);snap=from.pop();
+ const n=JSON.parse(snap);data=n.d.map(clean);[cfg.name,cfg.cur,cfg.target]=n.s;
+ store("ssCfg",JSON.stringify(cfg));persist();note="";render();toast((back?"↶ ":"↷ ")+describe(old,snap));
+}
+const undo=()=>travel(true),redo=()=>travel(false);
+const iso=d=>d.toLocaleDateString("en-CA"),today=()=>iso(new Date());
+const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return iso(d)};
+const rs=p=>(p<0?"-":"")+cfg.cur+(Math.abs(p)/100).toLocaleString("en-IN",{minimumFractionDigits:2});
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const of=t=>data.filter(e=>e.type==t),sum=a=>a.reduce((t,e)=>t+(e.amt||0),0),kids=(p,t)=>data.filter(e=>e.parent==p&&e.type==t),byId=i=>data.find(e=>e.id==i);
+const hrs=s=>`${Math.floor(s/3600)}${L("h","घं")} ${Math.floor(s%3600/60)}${L("m","मि")}`;
+const studied=d=>of("SESSION").filter(e=>e.date==d).reduce((t,e)=>t+e.secs,0);
+const DAYS=[["Sun","रवि"],["Mon","सोम"],["Tue","मंगल"],["Wed","बुध"],["Thu","गुरु"],["Fri","शुक्र"],["Sat","शनि"]];
+const days=a=>(a||[]).map(i=>L(...DAYS[i])).join(", ");
+const OPT={cat:[["Food","खाना"],["Vegetables","सब्ज़ी"],["Groceries","राशन"],["Room rent","कमरे का किराया"],["Electricity","बिजली"],["Mobile recharge","मोबाइल रिचार्ज"],["Internet","इंटरनेट"],["Transportation","आना-जाना"],["Education","पढ़ाई"],["Books","किताबें"],["Medical","दवा-इलाज"],["Entertainment","मनोरंजन"],["Shopping","खरीदारी"],["Other","अन्य"]],
+src:[["Cash","नकद"],["UPI","UPI"],["Bank","बैंक"],["Card","कार्ड"],["Other","अन्य"]],
+act:[["Wake up","उठना"],["Exercise","व्यायाम"],["Bath","नहाना"],["Breakfast","नाश्ता"],["Self-study","स्वयं पढ़ाई"],["Coaching","कोचिंग"],["Lunch","दोपहर का खाना"],["Cooking","खाना बनाना"],["Home tuition","होम ट्यूशन"],["Evening study","शाम की पढ़ाई"],["Playing games","खेलना"],["Going outside","बाहर जाना"],["Dinner","रात का खाना"],["Revision","दोहराई"],["Sleeping","सोना"],["Custom","अपना काम"]],
+kind:[["Wake-up","उठने का"],["Study","पढ़ाई"],["Coaching","कोचिंग"],["Tuition","ट्यूशन"],["Cooking","खाना बनाने का"],["Food","खाना खाने का"],["Sleep","सोने का"],["Loan repayment","उधार चुकाने का"],["Custom","अपना"]],
+sound:[["Beep","बीप"],["Chime","घंटी"],["Silent","बिना आवाज़"]],snooze:[["5","5"],["10","10"],["15","15"]]};
+const opt=(set,v)=>{const o=OPT[set].find(x=>x[0]==v);return o?L(...o):esc(v)};
+// field: [key, English, Hindi, kind, required]
+const money=[["amt","Amount","रकम","money",1],["date","Date","तारीख","date",1]];
+const person=[["name","Friend's name","दोस्त का नाम","text",1],...money,["note","Purpose","किस काम के लिए","text"],["due","Expected repayment date","लौटाने की तारीख","date"]];
+const F={
+FAMILY:["Family money","परिवार के पैसे",[...money,["note","Description","विवरण","text"]]],
+EXPENSE:["Expense","खर्च",[...money,["cat","Category","श्रेणी","cat",1],["src","Paid by","कैसे दिया","src",1],["note","Description","विवरण","text",1],["photo","Receipt photo (optional)","रसीद की फोटो (ज़रूरी नहीं)","photo"]]],
+BORROW:["Borrowed money","लिया हुआ उधार",person],LEND:["Lent money","दिया हुआ उधार",person],REPAY:["Repayment","चुकाई रकम",money],
+ROUTINE:["Activity","काम",[["act","Activity","काम","act",1],["name","Your own title (optional)","अपना नाम (ज़रूरी नहीं)","text"],["time","Start time","शुरू","time",1],["end","End time","खत्म","time",1],["days","Repeat days","किस दिन","days",1]]],
+ALARM:["Alarm","अलार्म",[["name","Title","नाम","text",1],["kind","Type","किस लिए","kind",1],["time","Time","समय","time",1],["date","Date (for one-time alarm)","तारीख (एक बार के लिए)","date"],["days","Repeat days","किस दिन","days"],["sound","Sound","आवाज़","sound",1],["vib","Vibration","वाइब्रेशन","check"],["snooze","Snooze (minutes)","स्नूज़ (मिनट)","snooze",1]]],
+SUBJECT:["Subject","विषय",[["name","Subject name","विषय का नाम","text",1]]],
+TOPIC:["Topic","टॉपिक",[["chapter","Chapter","अध्याय","text",1],["name","Topic","टॉपिक","text",1]]],
+STUDENT:["Student","विद्यार्थी",[["name","Student name","विद्यार्थी का नाम","text",1],["cls","Class","कक्षा","text",1],["school","School","स्कूल","text"],["subjects","Subjects","विषय","text",1],["phone","Parent phone (optional)","अभिभावक का फ़ोन (ज़रूरी नहीं)","tel"],["amt","Monthly fee","महीने की फ़ीस","money",1],["date","Teaching start date","पढ़ाना कब शुरू किया","date",1],["days","Teaching days","पढ़ाने के दिन","days",1],["time","Teaching time","समय","time",1]]],
+COACHING:["Coaching","कोचिंग",[["name","Institute name","कोचिंग का नाम","text",1],["teacher","Teacher","शिक्षक","text"],["subjects","Subjects","विषय","text",1],["batch","Batch","बैच","text"],["time","Class time","क्लास का समय","time",1],["amt","Monthly fee","महीने की फ़ीस","money",1],["date","Joining date","कब जुड़े","date",1]]],
+FEE:["Fee payment","फ़ीस की रकम",money]};
+const loan=t=>t=="BORROW"||t=="LEND",paid=i=>sum(kids(i,"REPAY"));
+const feeDue=e=>{const a=new Date(e.date+"T00:00"),n=new Date();let m=(n.getFullYear()-a.getFullYear())*12+n.getMonth()-a.getMonth()+1;return e.date>today()?0:m*e.amt};
+const pending=e=>Math.max(0,feeDue(e)-sum(kids(e.id,"FEE")));
+const btn=(icon,label,js,cls="")=>`<button class="${cls}" onclick="${js}">${ico(icon)}${label}</button>`;
+const actions=e=>`<div class="row" style="margin-top:10px">${btn("edit",L("Edit","बदलें"),`openForm('${e.type}',${e.parent||0},${e.id})`)}${btn("del",L("Delete","हटाएँ"),`del(this,${e.id})`)}</div>`;
+const item=(icon,title,info,extra="")=>`<div class="card"><div class="head"><span class="ic">${ico(icon)}</span><div style="min-width:0"><b>${title}</b><div class="m">${info}</div></div></div>${extra}</div>`;
+const stat=(label,val,icon,a="#2F7DF6",b="#22C58B")=>`<div class="card head"><span class="ic" style="--a:${a};--b:${b}">${ico(icon)}</span><div><div class="m">${label}</div><div class="big">${val}</div></div></div>`;
+const empty=()=>`<p class="m">${L("Nothing here yet.","अभी यहाँ कुछ नहीं है।")}</p>`;
+const add=(t,label,parent=0)=>btn("plus",label,`openForm('${t}',${parent})`,"p");
+const segs=(n,list)=>`<div class="seg">${list.map(([k,e,h])=>`<button class="${seg[n]==k?"sel":""}" onclick="seg[${n}]='${k}';render()">${L(e,h)}</button>`).join("")}</div>`;
+const columns=(vals,labels,fmt)=>{const m=Math.max(1,...vals);return `<div class="cols">${vals.map((v,i)=>`<div>${v?fmt(v):""}<i style="height:${Math.max(0,v)/m*70}px"></i>${labels[i]}</div>`).join("")}</div>`};
+const totals=()=>{const o={F:sum(of("FAMILY")),X:sum(of("EXPENSE")),B:sum(of("BORROW")),Le:sum(of("LEND")),rb:0,rl:0};
+ of("BORROW").forEach(e=>o.rb+=paid(e.id));of("LEND").forEach(e=>o.rl+=paid(e.id));
+ o.tin=of("STUDENT").reduce((t,e)=>t+sum(kids(e.id,"FEE")),0);o.tp=of("STUDENT").reduce((t,e)=>t+pending(e),0);
+ o.bal=o.F+o.B+o.rl-o.X-o.Le-o.rb;return o};
+const inPeriod=e=>period=="all"||(period=="today"?e.date==today():period=="week"?e.date>=ago(6)&&e.date<=today():e.date.startsWith(today().slice(0,period=="month"?7:4)));
+const attendance=id=>{const a=kids(id,"ATT"),n=s=>a.filter(x=>x.status==s).length;return{P:n("P"),A:n("A"),H:n("H"),Lv:n("L")}};
+const marks=(e,list)=>{const cur=kids(e.id,"ATT").find(a=>a.date==today())?.status;return `<div class="m" style="margin-top:10px">${L("Today's attendance","आज की हाज़िरी")}</div><div class="chips">${list.map(([k,en,hi])=>`<button class="${cur==k?"sel":""}" onclick="mark(${e.id},'${k}')">${L(en,hi)}</button>`).join("")}</div>`};
+const PA=[["P","Present","उपस्थित"],["A","Absent","अनुपस्थित"],["H","Holiday","छुट्टी"]];
+const history=(id,type)=>kids(id,type).sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<div style="margin-top:10px;border-top:1px solid #8883;padding-top:8px">${esc(x.date)} • <b>${rs(x.amt)}</b>${actions(x)}</div>`).join("");
+const nextAlarms=()=>of("ALARM").filter(a=>a.on!==false&&(a.days.length||!a.date||a.date>=today())).sort((a,b)=>a.time.localeCompare(b.time));
+function home(){
+ const t=totals(),coach=of("COACHING").map(c=>{const s=kids(c.id,"ATT").find(a=>a.date==today())?.status;return `${esc(c.name)}: ${s?L(...PA.find(x=>x[0]==s).slice(1)):L("not marked","दर्ज नहीं")}`}).join("<br>");
+ return `<div class="card hero"><h3>${L("Hello","नमस्ते")}, ${esc(cfg.name||L("Student","विद्यार्थी"))}</h3><div class="m">${new Date().toLocaleDateString(lang=="hi"?"hi-IN":"en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</div><p class="m">${L("Available balance","उपलब्ध बैलेंस")}</p><b>${rs(t.bal)}</b></div>`+
+ stat(L("Money from family","परिवार से मिले पैसे"),rs(t.F),"family")+stat(L("Total expenses","कुल खर्च"),rs(t.X),"expense","#f0603f","#f5a524")+stat(L("Remaining savings","बची हुई बचत"),rs(t.F-t.X),"save")+stat(L("Borrowed, still to repay","लौटाना बाकी"),rs(t.B-t.rb),"borrow","#7B61FF","#b06bff")+stat(L("Lent, still to recover","वापस लेना बाकी"),rs(t.Le-t.rl),"lend","#0891b2","#2FC6F6")+stat(L("Pending tuition fees","बाकी ट्यूशन फ़ीस"),rs(t.tp),"wallet")+stat(L("Studied today","आज की पढ़ाई"),hrs(studied(today())),"study")+
+ item("check",L("Today's coaching attendance","आज की कोचिंग हाज़िरी"),coach||L("No coaching added","कोचिंग नहीं जोड़ी"))+
+ item("bell",L("Alarms and reminders","अलार्म और रिमाइंडर"),nextAlarms().slice(0,3).map(a=>`${esc(a.time)} • ${esc(a.name)}`).join("<br>")||L("None set","कोई नहीं"))+
+ `<div class="grid">${[["family","FAMILY","Family money","परिवार के पैसे"],["expense","EXPENSE","Expense","खर्च"],["borrow","BORROW","Borrowed","उधार लिया"],["lend","LEND","Lent","उधार दिया"],["routine","ROUTINE","Activity","काम"],["bell","ALARM","Alarm","अलार्म"],["family","STUDENT","Student","विद्यार्थी"],["study","COACHING","Coaching","कोचिंग"]].map(([i,k,e,h])=>btn(i,L(e,h),`openForm('${k}')`,"p")).join("")}</div>`+
+ (data.length?"":btn("spark",L("Add sample data (demo only)","नमूना डेटा भरें (सिर्फ़ डेमो)"),"demo()"));
+}
+function moneyPage(){
+ const k=seg[1],t=totals();let h=segs(1,[["FAMILY","Family","परिवार"],["EXPENSE","Expense","खर्च"],["BORROW","Borrowed","लिया"],["LEND","Lent","दिया"]])+add(k,L("Add","जोड़ें"));
+ let list=of(k).sort((a,b)=>b.date.localeCompare(a.date));
+ if(loan(k)){const b=k=="BORROW";h+=stat(b?L("You owe","आपको लौटाना है"):L("Friends owe you","दोस्तों से लेना है"),rs(b?t.B-t.rb:t.Le-t.rl),b?"borrow":"lend")+stat(b?L("Borrowed money I paid back","लिया हुआ उधार, जो लौटा दिया"):L("Lent money I got back","दिया हुआ उधार, जो वापस मिला"),rs(b?t.rb:t.rl),"check")}
+ else{
+  h+=`<select onchange="period=this.value;render()">${[["today","Today","आज"],["week","Last 7 days","पिछले 7 दिन"],["month","This month","इस महीने"],["year","This year","इस साल"],["all","All time","सारा समय"]].map(([v,e,hi])=>`<option value="${v}" ${period==v?"selected":""}>${L(e,hi)}</option>`).join("")}</select>`;
+  list=list.filter(inPeriod);const tot=sum(list);h+=stat(L("Total","कुल"),rs(tot),"wallet");
+  if(k=="EXPENSE"&&tot)h+=`<div class="card">${OPT.cat.map(c=>{const s=sum(list.filter(e=>e.cat==c[0]));return s?`<div>${L(...c)} ${rs(s)}</div><div class="bar"><i style="width:${s/tot*100}%"></i></div>`:""}).join("")}</div>`;
+ }
+ h+=list.length?list.map(e=>{
+  if(!loan(k))return item(k=="FAMILY"?"family":"expense",`${k=="FAMILY"?L("From family","परिवार से"):opt("cat",e.cat)} • ${rs(e.amt)}`,`${esc(e.date)} • ${esc(e.note)}${e.src?" • "+opt("src",e.src):""}`,(String(e.photo||"").startsWith("data:image/")?`<img class="r" alt="" src="${esc(e.photo)}">`:"")+actions(e));
+  const left=e.amt-paid(e.id);
+  return item(k=="BORROW"?"borrow":"lend",`${esc(e.name)} • ${rs(e.amt)}`,`${esc(e.date)} • ${esc(e.note)}<br>${L("Paid back","चुकाया")} ${rs(e.amt-left)} • ${L("Remaining","बाकी")} ${rs(left)}${e.due?`<br>${L("Due","तारीख")} ${esc(e.due)}${left>0&&e.due<today()?" ⚠ "+L("overdue","देर हो गई"):""}`:""}`,
+   `<div style="margin-top:10px">${left>0?btn("repay",L("Add repayment","रकम चुकाई"),`openForm('REPAY',${e.id})`):`<b>✓ ${L("Fully paid","पूरा चुकता")}</b>`}</div>${history(e.id,"REPAY")}${actions(e)}`)}).join(""):empty();
+ return h;
+}
+function studyPage(){
+ let h=segs(2,[["study","My study","मेरी पढ़ाई"],["tuition","Home tuition","होम ट्यूशन"],["coaching","Coaching","कोचिंग"]]);
+ if(seg[2]=="study"){
+  const done=of("TOPIC").filter(x=>x.done).length,all=of("TOPIC").length,sec=studied(today());
+  h+=`<div class="card"><div class="timer" id="clock">00:00:00</div><div class="row">${cfg.start?btn("close",L("Stop and save","रोकें और सेव करें"),"stopStudy()","p"):btn("study",L("Start study","पढ़ाई शुरू"),"startStudy(0)","p")+btn("routine","Pomodoro 25","startStudy(1500)")}</div></div>`+
+  `<div class="card"><div>${L("Today","आज")}: ${hrs(sec)} / ${cfg.target} ${L("hours","घंटे")}</div><div class="bar"><i style="width:${Math.min(100,sec/36/cfg.target)}%"></i></div><label class="f">${L("Daily target (hours)","रोज़ का लक्ष्य (घंटे)")}</label><input type="number" min="0.5" max="18" step="0.5" value="${cfg.target}" onchange="cfg.target=Math.min(18,Math.max(.5,+this.value||2));saveCfg();render()"></div>`+
+  `<div class="card"><b>${L("Weekly report (hours)","हफ़्ते की रिपोर्ट (घंटे)")}</b>${columns([6,5,4,3,2,1,0].map(n=>studied(ago(n))),[6,5,4,3,2,1,0].map(n=>L(...DAYS[new Date(ago(n)+"T00:00").getDay()])),v=>(v/3600).toFixed(1))}</div>`+
+  stat(L("Topics completed / pending","पूरे / बाकी टॉपिक"),`${done} / ${all-done}`,"check")+add("SUBJECT",L("Add subject","विषय जोड़ें"));
+  h+=of("SUBJECT").map(s=>{const ts=kids(s.id,"TOPIC"),d=ts.filter(x=>x.done).length;return item("study",esc(s.name),`${d}/${ts.length} ${L("done","पूरे")}`,`<div class="bar" style="margin-top:8px"><i style="width:${ts.length?d/ts.length*100:0}%"></i></div>${ts.map(x=>`<div style="margin-top:10px"><label><input type="checkbox" ${x.done?"checked":""} onchange="toggle(${x.id},'done')"> ${esc(x.chapter)}: ${esc(x.name)}</label>${actions(x)}</div>`).join("")}<div style="margin-top:10px">${btn("plus",L("Add topic","टॉपिक जोड़ें"),`openForm('TOPIC',${s.id})`)}</div>${actions(s)}`)}).join("");
+ }else if(seg[2]=="tuition"){
+  const t=totals();h+=stat(L("Tuition income received","ट्यूशन से मिली कमाई"),rs(t.tin),"wallet")+stat(L("Pending fees","बाकी फ़ीस"),rs(t.tp),"expense")+add("STUDENT",L("Add student","विद्यार्थी जोड़ें"));
+  h+=of("STUDENT").map(e=>{const a=attendance(e.id);return item("family",`${esc(e.name)} • ${esc(e.cls)}`,`${esc(e.subjects)}${e.school?" • "+esc(e.school):""}<br>${days(e.days)} • ${esc(e.time)}${e.phone?"<br>☎ "+esc(e.phone):""}<br>${L("Present","उपस्थित")} ${a.P} • ${L("Absent","अनुपस्थित")} ${a.A} • ${L("Holiday","छुट्टी")} ${a.H} • ${L("Leave","अवकाश")} ${a.Lv}<br>${L("Total fees","कुल फ़ीस")} ${rs(feeDue(e))} • ${L("Paid","मिली")} ${rs(sum(kids(e.id,"FEE")))} • ${L("Pending","बाकी")} ${rs(pending(e))}`,marks(e,[...PA,["L","Leave","अवकाश"]])+`<div style="margin-top:10px">${btn("wallet",L("Record fee","फ़ीस दर्ज करें"),`openForm('FEE',${e.id})`)}</div>${history(e.id,"FEE")}${actions(e)}`)}).join("")||empty();
+ }else{
+  h+=add("COACHING",L("Add coaching","कोचिंग जोड़ें"));
+  h+=of("COACHING").map(e=>{const a=attendance(e.id),n=a.P+a.A;return item("study",esc(e.name),`${esc(e.subjects)} • ${esc(e.teacher)} ${esc(e.batch)} • ${esc(e.time)}<br>${L("Classes","क्लास")} ${n} • ${L("Attended","गए")} ${a.P} • ${L("Missed","छूटी")} ${a.A} • ${n?Math.round(a.P/n*100):0}%<br>${L("Fee paid","फ़ीस दी")} ${rs(sum(kids(e.id,"FEE")))} • ${L("Remaining","बाकी")} ${rs(pending(e))}`,marks(e,PA)+`<div style="margin-top:10px">${btn("wallet",L("Record fee","फ़ीस दर्ज करें"),`openForm('FEE',${e.id})`)}</div>${history(e.id,"FEE")}${actions(e)}`)}).join("")||empty();
+ }
+ return h;
+}
+function routinePage(){
+ let h=segs(3,[["ROUTINE","Routine","दिनचर्या"],["ALARM","Alarms","अलार्म"]]);
+ if(seg[3]=="ROUTINE"){
+  const d=new Date().getDay(),list=of("ROUTINE").sort((a,b)=>a.time.localeCompare(b.time)),now=list.filter(e=>e.days.includes(d));
+  h+=add("ROUTINE",L("Add activity","काम जोड़ें"))+stat(L("Done today","आज पूरे हुए"),`${now.filter(e=>(e.log||[]).includes(today())).length} / ${now.length}`,"check");
+  h+=list.map(e=>item("routine",e.name?esc(e.name):opt("act",e.act),`${esc(e.time)} – ${esc(e.end)}<br>${days(e.days)}`,(e.days.includes(d)?`<div class="chips"><button class="${(e.log||[]).includes(today())?"sel":""}" onclick="tick(${e.id})">✓ ${L("Done today","आज हो गया")}</button></div>`:"")+actions(e))).join("")||empty();
+ }else{
+  h+=`<p class="m">${L("Alarms ring only while the app is open on screen. Use your phone clock for important alarms.","अलार्म तभी बजेगा जब ऐप स्क्रीन पर खुला हो। ज़रूरी अलार्म के लिए फ़ोन की घड़ी भी लगाएँ।")}</p>`+add("ALARM",L("Add alarm","अलार्म जोड़ें"));
+  h+=of("ALARM").sort((a,b)=>a.time.localeCompare(b.time)).map(e=>item("bell",`${esc(e.time)} • ${esc(e.name)}`,`${opt("kind",e.kind)} • ${e.days.length?days(e.days):esc(e.date||L("Once","एक बार"))}`,`<div class="chips"><button class="${e.on!==false?"sel":""}" onclick="toggle(${e.id},'on')">${e.on!==false?L("On","चालू"):L("Off","बंद")}</button></div>`+actions(e))).join("")||empty();
+ }
+ return h;
+}
+const csv=()=>{const cols=["type","date","amt","name","note","cat","src","status","secs","time","parent","id"];return [cols.join(",")].concat(data.map(e=>cols.map(c=>{let v=c=="amt"&&e.amt?e.amt/100:e[c]??"";v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return `"${v.replace(/"/g,'""')}"`}).join(","))).join("\n")};
+function profilePage(){
+ const t=totals(),m=[5,4,3,2,1,0].map(n=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-n);return iso(d).slice(0,7)});
+ const c=of("COACHING").map(x=>attendance(x.id)),p=c.reduce((s,a)=>s+a.P,0),n=c.reduce((s,a)=>s+a.P+a.A,0);
+ const info=(e,h,en,hi)=>`<details class="card"><summary>${L(e,h)}</summary><p class="m">${L(en,hi)}</p></details>`;
+ return `<div class="card"><label class="f">${L("Your name","आपका नाम")}</label><input value="${esc(cfg.name)}" onchange="cfg.name=this.value.trim();saveCfg();render()"><label class="f">${L("Currency","मुद्रा")}</label><select onchange="cfg.cur=this.value;saveCfg();render()">${["₹","$","€","£"].map(x=>`<option ${cfg.cur==x?"selected":""}>${x}</option>`).join("")}</select></div>`+
+ `<h3>${L("Reports","रिपोर्ट")}</h3><div class="card">${[[L("Family money received","परिवार से मिले"),rs(t.F)],[L("Total expenses","कुल खर्च"),rs(t.X)],[L("Remaining balance","बचा बैलेंस"),rs(t.bal)],[L("Borrowed","उधार लिया"),rs(t.B)],[L("Lent","उधार दिया"),rs(t.Le)],[L("Tuition income","ट्यूशन कमाई"),rs(t.tin)],[L("Pending tuition fees","बाकी ट्यूशन फ़ीस"),rs(t.tp)],[L("Coaching attendance","कोचिंग हाज़िरी"),n?Math.round(p/n*100)+"%":"–"],[L("Total study hours","कुल पढ़ाई"),hrs(of("SESSION").reduce((s,e)=>s+e.secs,0))]].map(r=>`<div style="display:flex;justify-content:space-between;padding:5px 0"><span>${r[0]}</span><b>${r[1]}</b></div>`).join("")}</div>`+
+ `<div class="card"><b>${L("Monthly savings","महीने की बचत")}</b>${columns(m.map(k=>sum(of("FAMILY").filter(e=>e.date.startsWith(k)))-sum(of("EXPENSE").filter(e=>e.date.startsWith(k)))),m.map(k=>k.slice(5)),v=>Math.round(v/100))}</div>`+
+ `<h3>${L("Export and backup","एक्सपोर्ट और बैकअप")}</h3><div class="card">${btn("save",L("Copy CSV report","CSV रिपोर्ट कॉपी करें"),"copyOut(csv())")}${btn("save",L("Copy backup","बैकअप कॉपी करें"),"copyOut(JSON.stringify(data))")}<textarea id="io" placeholder="${L("Paste a backup here to restore","वापस लाने के लिए बैकअप यहाँ पेस्ट करें")}"></textarea>${btn("repay",L("Restore backup","बैकअप वापस लाएँ"),"restore(this)")}<div class="m">${esc(note)}</div></div>`+
+ info("Privacy","गोपनीयता","Your entries stay on this device only. The app does not send them anywhere.","आपकी एंट्री सिर्फ़ इसी फ़ोन में रहती है। ऐप इन्हें कहीं नहीं भेजता।")+
+ info("Terms","नियम","This is an early test version. Keep your own record of important money matters.","यह शुरुआती जाँच वाला वर्ज़न है। ज़रूरी हिसाब अलग से भी रखें।")+
+ info("Help","मदद","Swipe or tap the bottom bar to move. Use Copy backup before clearing your browser.","आगे-पीछे जाने के लिए स्वाइप करें या नीचे बार दबाएँ। ब्राउज़र साफ़ करने से पहले बैकअप कॉपी करें।")+
+ `<div class="card">${btn("plus",L("Add to home screen","होम स्क्रीन पर जोड़ें"),"installApp()","p")}${btn("family",L("Share app","ऐप शेयर करें"),"shareApp()")}</div>`+
+ btn("del",L("Delete all my data","मेरा सारा डेटा हटाएँ"),"wipe(this)");
+}
+const PAGES=[home,moneyPage,studyPage,routinePage,profilePage];
+const TABS=[["home","Home","होम"],["money","Money","पैसे"],["study","Study","पढ़ाई"],["routine","Routine","दिनचर्या"],["profile","Profile","प्रोफ़ाइल"]];
+const top_=document.getElementById("top");
+function control(f,v){
+ const[k,e,h,t]=f,label=L(e,h),id="f_"+k;
+ if(t=="days")return `<label class="f">${label}</label><div class="chips" style="margin:0 0 8px">${DAYS.map((d,i)=>`<label><input type="checkbox" name="days" value="${i}" ${(v||[]).includes(i)?"checked":""}>${L(...d)}</label>`).join("")}</div>`;
+ if(t=="check")return `<label class="f"><input type="checkbox" id="${id}" ${v!==false?"checked":""}> ${label}</label>`;
+ if(t=="photo")return `<label class="f">${label}</label><input type="file" accept="image/*" id="${id}">`;
+ if(OPT[t])return `<label class="f">${label}</label><select id="${id}">${OPT[t].map(o=>`<option value="${o[0]}" ${o[0]==v?"selected":""}>${L(...o)}</option>`).join("")}</select>`;
+ const type={date:"date",time:"time",tel:"tel"}[t]||"text";
+ if(t=="money")v=v?v/100:"";
+ if(t=="date"&&v===undefined&&k=="date"&&fm.type!="ALARM")v=today();
+ return `<label class="f">${label}</label><input id="${id}" type="${type}" ${t=="money"?'inputmode="decimal"':""} maxlength="120" value="${esc(v)}">`;
+}
+function formHtml(){
+ const o=byId(fm.id)||{},d=F[fm.type];
+ return `<div class="card"><h3>${fm.id?L("Edit","बदलें"):L("Add","जोड़ें")}: ${L(d[0],d[1])}</h3>${d[2].map(f=>control(f,o[f[0]])).join("")}<p id="err" style="color:#e5484d"></p>${btn("check",L("Save","सेव करें"),"submitForm(this)","p")}${btn("close",L("Cancel","रद्द करें"),"fm=null;render()")}</div>`;
+}
+const shrink=file=>new Promise((ok,no)=>{const i=new Image(),u=URL.createObjectURL(file);i.onload=()=>{const k=Math.min(1,800/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",.7))};i.onerror=no;i.src=u});
+async function submitForm(button){
+ if(button.disabled)return;button.disabled=true;
+ const cur=fm,o=byId(cur.id),e={...(o||{}),id:cur.id||0,type:cur.type,parent:cur.parent||0},box=app.children[tab];
+ const fail=m=>{box.querySelector("#err").textContent=m;button.disabled=false};
+ for(const f of F[cur.type][2]){
+  const[k,en,hi,t,req]=f,el=box.querySelector("#f_"+k),label=L(en,hi);
+  if(t=="days"){e.days=[...box.querySelectorAll('[name=days]:checked')].map(x=>+x.value);if(req&&!e.days.length)return fail(label+": "+L("choose at least one","कम से कम एक चुनें"));continue}
+  if(t=="check"){e[k]=el.checked;continue}
+  if(t=="photo"){if(el.files[0])try{e.photo=await shrink(el.files[0])}catch(x){return fail(L("That image could not be read","यह फोटो नहीं खुली"))}continue}
+  let v=el.value.trim();
+  if(req&&!v)return fail(label+": "+L("required","ज़रूरी है"));
+  if(t=="money"){const r=v.replace(/,/g,"");v=Math.round(r*100);if(!/^\d{1,10}(\.\d{1,2})?$/.test(r)||v<=0)return fail(L("Enter a valid amount","सही रकम लिखें"))}
+  e[k]=v;
+ }
+ if(cur!==fm)return;
+ const p=byId(e.parent);
+ if(e.type=="REPAY"&&e.amt>p.amt-paid(p.id)+(o?.amt||0))return fail(L("More than the remaining amount","बाकी रकम से ज़्यादा है"));
+ if(loan(e.type)&&o&&e.amt<paid(o.id))return fail(L("Less than already repaid","चुकाई गई रकम से कम है"));
+ if(e.type=="ROUTINE"&&e.end<=e.time&&e.act!="Sleeping")return fail(L("End time must be after start time","खत्म होने का समय शुरू के बाद रखें"));
+ if(e.type=="ALARM"&&!e.days.length&&!e.date){const n=new Date(),hm=n.toTimeString().slice(0,5);if(e.time<=hm)n.setDate(n.getDate()+1);e.date=iso(n)}
+ if(e.type=="ALARM"&&!o)e.on=true;
+ const before=data;e.id=e.id||nid++;
+ data=o?data.map(x=>x.id==e.id?e:x):[...data,e];
+ if(!save()){data=before;return fail(L("Could not save","सेव नहीं हो पाया"))}
+ fm=null;render();
+}
+function openForm(type,parent=0,id=0){
+ const where={FAMILY:1,EXPENSE:1,BORROW:1,LEND:1,ROUTINE:3,ALARM:3,STUDENT:2,COACHING:2}[type];
+ if(tab==0&&where){tab=where;seg[where]=type=="STUDENT"?"tuition":type=="COACHING"?"coaching":type;app.scrollTo({left:tab*app.clientWidth,behavior:"instant"})}
+ fm={type,parent,id};render();app.children[tab].scrollTop=0;formStart();
+}
+function del(b,id){
+ if(!b.dataset.ok){b.dataset.ok=1;b.textContent=L("Tap again to delete","हटाने के लिए दोबारा दबाएँ");return}
+ const gone=new Set([id]);let more=true;while(more){more=false;data.forEach(e=>{if(gone.has(e.parent)&&!gone.has(e.id)){gone.add(e.id);more=true}})}
+ data=data.filter(e=>!gone.has(e.id));save();render();
+}
+function toggle(id,k){const e=byId(id);e[k]=k=="on"?e.on===false:!e[k];save();render()}
+function tick(id){const e=byId(id),d=today();e.log=(e.log||[]).includes(d)?e.log.filter(x=>x!=d):[...(e.log||[]),d];save();render()}
+function mark(parent,status){const d=today(),e=kids(parent,"ATT").find(a=>a.date==d);if(e)e.status=status;else data.push({id:nid++,type:"ATT",parent,date:d,status});save();render()}
+function startStudy(pomo){audio();cfg.start=Date.now();cfg.pomo=pomo;saveCfg();render();clock()}
+function stopStudy(){if(!cfg.start)return;let secs=Math.round((Date.now()-cfg.start)/1000);if(cfg.pomo)secs=Math.min(secs,cfg.pomo);if(secs>0){data.push({id:nid++,type:"SESSION",date:iso(new Date(cfg.start)),secs,parent:0});save()}cfg.start=0;cfg.pomo=0;saveCfg();render()}
+function clock(){
+ const el=document.getElementById("clock");let s=cfg.start?Math.floor((Date.now()-cfg.start)/1000):0;
+ if(cfg.start&&cfg.pomo){if(s>=cfg.pomo){stopStudy();ring({name:L("Pomodoro done. Take a 5 minute break.","पोमोडोरो पूरा। 5 मिनट आराम करें।"),sound:"Chime",vib:true});return}s=cfg.pomo-s}
+ if(el)el.textContent=[s/3600,s%3600/60,s%60].map(x=>String(Math.floor(x)).padStart(2,"0")).join(":");
+}
+let ac=null,beeper=0,ringing=null;
+const audio=()=>{try{ac=ac||new AudioContext();ac.resume()}catch(e){}};
+addEventListener("pointerdown",audio,{once:true});
+const beep=f=>{if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.15;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.3)};
+function alarmBox(msg){const r=document.getElementById("ring");r.style.display="flex";r.innerHTML=`<h2>${esc(msg)}</h2>${btn("check","OK","hush()","p")}`}
+function ring(a){
+ ringing=a;const r=document.getElementById("ring");r.style.display="flex";
+ r.innerHTML=`<h2>🔔 ${esc(a.name)}</h2>${btn("check",L("Stop","बंद करें"),"hush()","p")}${a.snooze?btn("routine",L("Snooze","स्नूज़")+" "+a.snooze,"snooze()"):""}`;
+ const go_=()=>{if(a.sound!="Silent")beep(a.sound=="Chime"?660:990);if(a.vib&&navigator.vibrate)navigator.vibrate(400)};
+ clearInterval(beeper);go_();beeper=setInterval(go_,1000);
+}
+function hush(){clearInterval(beeper);document.getElementById("ring").style.display="none";ringing=null}
+function snooze(){const a=ringing;hush();setTimeout(()=>ring(a),a.snooze*60000)}
+function check(){
+ const n=new Date(),d=today(),hm=n.toTimeString().slice(0,5);
+ for(const a of of("ALARM")){
+  if(a.on===false||a.time!=hm||cfg.fired[a.id]==d+hm||!(a.days.length?a.days.includes(n.getDay()):a.date==d))continue;
+  cfg.fired[a.id]=d+hm;saveCfg();ring(a);
+ }
+}
+function copyOut(text){
+ const box=app.children[4].querySelector("#io");box.value=text;
+ const say=m=>{app.children[4].querySelector("#io").nextElementSibling.nextElementSibling.textContent=m};
+ const manual=()=>{box.select();say(L("Select all the text in the box and copy it.","बॉक्स का सारा टेक्स्ट चुनकर कॉपी करें।"))};
+ if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>say(L("Copied.","कॉपी हो गया।")),manual);else manual();
+}
+function restore(b){
+ const box=app.children[4].querySelector("#io");let list;
+ try{list=JSON.parse(box.value);if(!Array.isArray(list)||!list.every(e=>e&&Number.isInteger(e.id)&&Number.isInteger(e.parent||0)&&(F[e.type]||e.type=="ATT"||e.type=="SESSION")))throw 0}catch(x){b.textContent=L("That is not a valid backup","यह सही बैकअप नहीं है");return}
+ if(!b.dataset.ok){b.dataset.ok=1;b.textContent=L("This replaces all data. Tap again.","सारा डेटा बदल जाएगा। दोबारा दबाएँ।");return}
+ data=list.map(clean);nid=Math.max(0,...data.map(e=>e.id))+1;save();note=L("Backup restored.","बैकअप वापस आ गया।");render();
+}
+const clean=e=>({...e,parent:e.parent||0,date:typeof e.date=="string"?e.date:today(),time:String(e.time||""),days:Array.isArray(e.days)?e.days.filter(x=>x>=0&&x<7):[],amt:Number(e.amt)||0,secs:Number(e.secs)||0,snooze:Number(e.snooze)||0});
+function wipe(b){if(!b.dataset.ok){b.dataset.ok=1;b.textContent=L("Deletes everything. Tap again.","सब कुछ हट जाएगा। दोबारा दबाएँ।");return}data=[];cfg={name:"",cur:"₹",target:2,start:0,pomo:0,fired:{}};save();saveCfg();render()}
+function demo(){const d=today(),m=(type,amt,x)=>({id:nid++,type,amt:amt*100,date:d,parent:0,note:"Demo",name:"",...x});
+ data=[m("FAMILY",10000),m("EXPENSE",3500,{cat:"Room rent",src:"UPI"}),m("EXPENSE",1200,{cat:"Food",src:"Cash"}),m("BORROW",500,{name:"Dost A"}),m("LEND",300,{name:"Dost B"})].map(clean);save();render()}
+function switchLang(){lang=lang=='hi'?'en':'hi';store('ssLang',lang);render()}
+function chrome_(){
+ document.documentElement.dataset.theme=theme;document.documentElement.lang=lang;
+ top_.innerHTML=`<button onclick="undo()" aria-label="${L("Undo","वापस लें")}" >${ico("undo")}${L("Undo","वापस")}</button><button style="margin-right:auto!important" onclick="redo()" aria-label="${L("Redo","फिर करें")}" >${ico("redo")}${L("Redo","दोबारा")}</button>`+btn("globe",lang=="hi"?"English":"हिन्दी","switchLang()")+btn(theme=="dark"?"sun":"moon",theme=="dark"?L("Day","दिन"):L("Dark","रात"),"theme=theme=='dark'?'light':'dark';store('ssTheme',theme);render()");
+ nav.querySelectorAll("button span").forEach((x,i)=>x.textContent=L(TABS[i][1],TABS[i][2]));
+}
+data=data.map(clean);snap=state();
+try{const h=JSON.parse(store("ssHist"));if(Array.isArray(h))[past,future]=h}catch(e){}
+const W=()=>app.clientWidth;
+function render(){
+ chrome_();
+ [...app.children].forEach((x,i)=>{const y=x.scrollTop;x.innerHTML=fm&&i==tab?formHtml():PAGES[i]();x.scrollTop=y});
+ clock();
+ app.style.overflowX=fm?"hidden":"auto";
+ paint();
+}
+function paint(){
+ const pos=W()?app.scrollLeft/W():tab,f=still()?0:Math.sin(Math.PI*(pos-Math.floor(pos)));
+ pill.style.transform=`translateX(${pos*100}%) scale(${1+f*.3},${1-f*.12})`;
+ pill.style.filter=f>.05?`blur(${f*1.5}px)`:"none";
+ bg.style.transform=`translate3d(${-pos*14}vw,0,0)`;
+ nav.querySelectorAll("button").forEach((x,i)=>x.classList.toggle("on",i==Math.round(pos)));
+}
+nav.innerHTML=`<span id="pill"></span>`+TABS.map((n,i)=>`<button onclick="go(${i})">${ico(n[0])}<span>${n[1]}</span></button>`).join("");
+app.innerHTML="<section></section>".repeat(5);
+let raf=0,drag=null,eat=false;
+app.addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(!fm&&!drag)tab=Math.round(app.scrollLeft/W());paint()})},{passive:true});
+const slideTo=i=>app.scrollTo({left:i*W(),behavior:still()?"auto":"smooth"});
+function go(i){
+ if(fm){fm=null;render()}
+ tab=i;slideTo(i);
+}
+// dragging the bar moves the pages with the finger
+const slot=x=>{const r=nav.getBoundingClientRect(),w=(r.width-12)/5;return Math.max(0,Math.min(4,(x-r.left-6)/w-.5))};
+nav.addEventListener("pointerdown",e=>{eat=false;if(e.isPrimary&&e.button<=0)drag={x:e.clientX,on:false,pos:tab}});
+addEventListener("pointermove",e=>{
+ if(!drag||!e.isPrimary)return;
+ if(!drag.on){if(Math.abs(e.clientX-drag.x)<8)return;drag.on=true;if(fm){fm=null;render()}app.style.scrollSnapType="none"}
+ drag.pos=slot(e.clientX);app.scrollTo({left:drag.pos*W(),behavior:"instant"});paint();
+});
+let snapT=0;
+function end(e){
+ const d=drag;drag=null;if(!d||!d.on)return;
+ eat=true;tab=e.type=="pointerup"?Math.round(d.pos):tab;slideTo(tab);
+ clearTimeout(snapT);snapT=setTimeout(()=>app.style.scrollSnapType="",450);
+}
+addEventListener("pointerup",end);addEventListener("pointercancel",end);
+addEventListener("click",e=>{if(eat&&e.detail){eat=false;e.preventDefault();e.stopPropagation()}},true);
+addEventListener("resize",()=>{app.scrollTo({left:tab*W(),behavior:"instant"});paint()});
+render();app.scrollLeft=0;
+setInterval(clock,1000);setInterval(check,5000);
+let prompt_=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();prompt_=e});
+function installApp(){
+ if(matchMedia("(display-mode:standalone)").matches||navigator.standalone)return toast(L("Already on your home screen","पहले से होम स्क्रीन पर है"));
+ if(prompt_){prompt_.prompt();prompt_=null;return}
+ alarmBox(/iphone|ipad/i.test(navigator.userAgent)?L("In Safari tap Share, then Add to Home Screen.","Safari में Share दबाएँ, फिर Add to Home Screen चुनें।"):L("Open the browser menu, then tap Add to Home screen or Install app.","ब्राउज़र का मेनू खोलें, फिर Add to Home screen या Install app दबाएँ।"));
+}
+function shareApp(){
+ const url=location.href.split("#")[0],fail=()=>alarmBox(url);
+ if(navigator.share)navigator.share({title:"StudySaath",url}).catch(e=>{if(e.name!="AbortError")fail()});
+ else if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>toast(L("Link copied","लिंक कॉपी हो गया")),fail);
+ else fail();
+}
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+</script></body></html>
