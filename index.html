@@ -67,9 +67,81 @@ nav,nav *{touch-action:none}nav{cursor:grab}nav svg{pointer-events:none}
 textarea{width:100%;height:110px;font:12px monospace;border-radius:12px;padding:10px;background:var(--card);color:var(--text);-webkit-user-select:text;user-select:text}
 .timer{font-size:40px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;margin:6px 0}
 .cols{display:flex;align-items:flex-end;gap:6px;height:110px}.cols div{flex:1;text-align:center;font-size:10px;color:var(--muted)}.cols i{display:block;background:linear-gradient(#22C58B,#2F7DF6);border-radius:6px 6px 0 0;min-height:2px;margin:2px 0}
+.months{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}.months button{flex-direction:column;gap:0;margin:0;padding:8px 2px;border-radius:14px;font-size:12px;line-height:1.35}.months .ok{background:#0f9d6e;color:#fff;border-color:#0f9d6e}.months .due{background:#d9363e;color:#fff;border-color:#d9363e}.months .part{background:#f5a524;color:#1b1200;border-color:#f5a524}.months button:disabled{opacity:.35}
+.tbl{width:100%;border-collapse:collapse;font-size:13px}.tbl td,.tbl th{padding:5px 0;text-align:right;border-bottom:1px solid #8883}.tbl td:first-child,.tbl th:first-child{text-align:left}
+.yr{display:flex;align-items:center;gap:8px;margin:10px 0;padding:6px;border-radius:40px;background:linear-gradient(135deg,#0B1F3A,#163a72 65%,#0f5f63);box-shadow:0 8px 20px #0b1f3a40}
+.yr button{margin:0;border:0;color:#fff;background:#ffffff1f;border-radius:30px;padding:0;height:40px;width:40px;flex:none;font-size:22px}
+.yr button.mid{flex:1;width:auto;background:none;font-size:20px;font-weight:700;letter-spacing:.08em;gap:8px}.yr button:disabled{opacity:.3}.yr small{font-size:11px;font-weight:400;opacity:.7;letter-spacing:0}
+#sheet{position:fixed;inset:0;z-index:7;display:none;align-items:flex-end;justify-content:center;background:#030a17a6;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#sheet.open{display:flex}
+#sheet .panel{width:100%;max-width:430px;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--card);border-radius:30px 30px 0 0;padding:12px 18px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px #0007;animation:rise .35s cubic-bezier(.2,.8,.2,1)}
+#sheet.still .panel{animation:none}
+@keyframes rise{from{transform:translateY(100%)}to{transform:none}}
+.grip{width:42px;height:5px;border-radius:5px;background:#8886;margin:0 auto 10px}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.pick button{margin:0;flex-direction:column;gap:0;padding:11px 4px;border-radius:16px;font-size:13px;line-height:1.35}
+.pick button.sel{background:linear-gradient(135deg,#2F7DF6,#1fae87);color:#fff;border-color:transparent;box-shadow:0 6px 16px #2f7df666}.pick button:disabled{opacity:.3}
+.pick.scroll{max-height:232px;overflow-y:auto;padding:2px}
+.stu{justify-content:flex-start;text-align:left;gap:12px;padding:14px;position:relative;overflow:hidden;border-radius:22px;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.stu:active{transform:scale(.975)}.stu::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--st)}
+.stu.red{--st:#e5383f}.stu.green{--st:#0f9d6e}.stu.grey{--st:#8b97ab}
+.av{width:46px;height:46px;border-radius:16px;flex:none;display:grid;place-items:center;color:#fff;font-size:19px;font-weight:700;background:linear-gradient(135deg,#2F7DF6,#1fae87)}
+.who{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.4}.who b,.who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.badge{flex:none;display:flex;flex-direction:column;align-items:center;min-width:66px;padding:6px 10px;border-radius:14px;color:#fff;font-size:11px;font-weight:700;line-height:1.35;background:var(--st)}.badge b{font-size:13px}
+a.call{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:8px 14px;border-radius:30px;background:#0f9d6e;color:#fff;text-decoration:none;font-weight:700}
+.in-list>*{animation:fadeUp .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*45ms)}
+.in-detail>*{animation:slideIn .42s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*55ms)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes slideIn{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+details[open]>:not(summary){animation:fadeUp .3s ease both}
+#sheet.open:not(.still){animation:fade .25s ease both}#sheet.open.bye{animation:fade .22s ease reverse both}#sheet.bye .panel{animation:rise .22s ease-in reverse both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.datebtn{justify-content:space-between;padding:14px 16px}.datebtn b{flex:1;text-align:left;margin-left:6px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:8px 0;text-align:center}.cal span{font-size:11px;color:var(--muted);padding:4px 0}
+.cal button{margin:0;padding:0;height:40px;border:0;background:none;border-radius:14px}.cal button.now{box-shadow:inset 0 0 0 2px #2F7DF6}
+.cal button.sel{background:linear-gradient(135deg,#2F7DF6,#1fae87);color:#fff;font-weight:700;box-shadow:0 6px 14px #2f7df666}
+.sbar{margin:12px 0}.sbar div:first-child{display:flex;justify-content:space-between;gap:8px;font-size:13px}.sbar .bar{height:12px;border-radius:8px;margin:5px 0 0}.sbar .bar i{border-radius:8px;background:var(--c);animation:grow .8s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
+.trend{display:flex;align-items:flex-end;gap:2px;height:104px;margin-top:12px}.trend div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:9px;color:var(--muted);white-space:nowrap}.trend i{display:block;width:100%;border-radius:4px 4px 0 0;background:linear-gradient(#22C58B,#2F7DF6);animation:rise_ .7s cubic-bezier(.2,.8,.2,1) both;transform-origin:bottom}
+@keyframes grow{from{transform:scaleX(0)}}@keyframes rise_{from{transform:scaleY(0)}}
+.trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center;margin:10px 0}.trio div{background:#8882;border-radius:16px;padding:10px 2px}.trio b{display:block;font-size:17px}.trio span{font-size:11px;color:var(--muted)}
+.mins{display:flex;align-items:center;justify-content:center;gap:18px;margin:8px 0}.mins button{width:52px;height:52px;border-radius:50%;margin:0;font-size:26px}.mins b{font-size:44px;min-width:110px;text-align:center;font-variant-numeric:tabular-nums}
+#focus,#done{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 35%,#173f7d,#0B1F3A 50%,#030a17);animation:fade .35s ease both;overflow-y:auto}
+#focus{z-index:8}#done{z-index:10}#focus button,#done button,#focus input{max-width:280px}#focus input{text-align:center;background:#ffffff14;color:#fff}
+.dial{width:250px;height:250px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#22C58B calc(var(--p)*1%),#ffffff1c 0);box-shadow:0 0 50px #2f7df655}.dial>div{width:224px;height:224px;border-radius:50%;background:#0B1F3A;display:grid;place-content:center}.dial b{font-size:46px;font-variant-numeric:tabular-nums}
+.cup{font-size:90px;animation:cup .9s cubic-bezier(.3,1.7,.5,1) both}@keyframes cup{from{transform:scale(0) rotate(-30deg)}}
+.spark{position:fixed;top:-20px;width:9px;height:15px;border-radius:3px;animation:fall 2.8s ease-in forwards}@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.2}}
 img.r{max-width:100%;border-radius:12px;margin-top:8px}
 #ring{position:fixed;inset:0;z-index:9;background:#0b1f3af2;color:#fff;display:none;flex-direction:column;justify-content:center;padding:30px;text-align:center}
 #top{padding-top:calc(12px + env(safe-area-inset-top))!important}
+</style><style>
+.hero .frb{position:absolute;top:12px;right:12px;width:auto;margin:0;padding:8px 16px;border:0;border-radius:30px;font-weight:700;background:linear-gradient(120deg,#ffe29a,#f5b301);color:#2b1d00}
+#rooms{position:fixed;inset:0;z-index:7;overflow-y:auto;background:var(--bg);color:var(--text);padding:calc(14px + env(safe-area-inset-top)) 16px 40px}
+.pk{position:fixed;inset:0;z-index:20;background:#050b18b3;display:flex;align-items:flex-end;justify-content:center}
+.pk>div{width:100%;max-width:460px;height:80%;display:flex;flex-direction:column;background:linear-gradient(170deg,#14264a,#08111f);color:#fff;border-radius:28px 28px 0 0;border-top:2px solid #f5b301;padding:10px 16px}
+.pk i{width:44px;height:5px;border-radius:9px;background:#ffffff40;margin:auto}.pk h3{color:#ffe29a;margin:12px 0}
+.pk input{width:100%;box-sizing:border-box;background:#ffffff14!important;color:#fff!important;border:1px solid #f5b30166!important;border-radius:30px!important;padding:13px 18px!important;font:inherit}
+.pk ul{list-style:none;padding:0;margin:8px 0;overflow-y:auto;flex:1}
+.pk li button{display:block;width:100%;text-align:left;background:#ffffff0d!important;color:#fff!important;border:1px solid #ffffff17!important;border-radius:14px!important;padding:12px 16px!important;margin:0 0 8px!important;font:inherit}
+.pk li button.on{border-color:#f5b301!important;background:#f5b3012e!important}.pk small{display:block;color:#9daec8;font-weight:400}
+button.sel2{display:block;width:100%;text-align:left;background:linear-gradient(135deg,#14264a,#1d3b6e)!important;color:#fff!important;border:1px solid #f5b30199!important;border-radius:18px!important;padding:12px 18px!important;margin:0 0 10px!important;font:inherit;font-weight:700}
+button.sel2 small{display:block;color:#ffe29a;font-weight:400}
+#rooms>div{max-width:430px;margin:auto}
+.rm{background:var(--card);border-radius:18px;padding:16px;margin:12px 0;border-left:6px solid #f5b301}
+.rm b{font-size:18px}.rm a{color:#2F7DF6;font-weight:700}
+.gold{background:linear-gradient(120deg,#ffe29a,#f5b301)!important;color:#2b1d00!important;font-weight:700;border:0!important}
+</style><style>
+button{transition:transform .18s cubic-bezier(.2,.8,.2,1),filter .18s,background-color .3s,border-color .3s}
+button:active{transform:scale(.95);filter:brightness(1.1)}
+.bk span{display:inline-block;font-size:18px;line-height:12px;margin-right:4px;transition:transform .2s}.bk:active span{transform:translateX(-6px)}
+.bar i,.dial{transition:width .6s ease}
+@media (prefers-reduced-motion:no-preference){
+#rooms,#focus,#done{animation:up .38s cubic-bezier(.2,.8,.2,1)}
+#ring h2,#ring button{animation:up .4s both}
+.pk{animation:fade .25s}.pk>div{animation:sheet .4s cubic-bezier(.2,.8,.2,1)}
+.rm,.pk li,details[open]>:not(summary){animation:up .35s ease both}
+}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes sheet{from{transform:translateY(100%)}}
 </style></head><body>
 
 <div id="splash" aria-label="StudySaath">
@@ -173,6 +245,8 @@ function travel(back){
   if(!from.length)return toast(none);
   to.push(form_.now);form_.now=from.pop();form_.key="";
   const v=JSON.parse(form_.now);fields().forEach((x,i)=>{if(x.type=="checkbox")x.checked=v[i];else x.value=v[i]});
+  if(app.children[tab].querySelector("#f_month"))markMonth();
+  syncDates();
   return;
  }
  const from=back?past:future,to=back?future:past;
@@ -195,7 +269,7 @@ const OPT={cat:[["Food","खाना"],["Vegetables","सब्ज़ी"],["Gr
 src:[["Cash","नकद"],["UPI","UPI"],["Bank","बैंक"],["Card","कार्ड"],["Other","अन्य"]],
 act:[["Wake up","उठना"],["Exercise","व्यायाम"],["Bath","नहाना"],["Breakfast","नाश्ता"],["Self-study","स्वयं पढ़ाई"],["Coaching","कोचिंग"],["Lunch","दोपहर का खाना"],["Cooking","खाना बनाना"],["Home tuition","होम ट्यूशन"],["Evening study","शाम की पढ़ाई"],["Playing games","खेलना"],["Going outside","बाहर जाना"],["Dinner","रात का खाना"],["Revision","दोहराई"],["Sleeping","सोना"],["Custom","अपना काम"]],
 kind:[["Wake-up","उठने का"],["Study","पढ़ाई"],["Coaching","कोचिंग"],["Tuition","ट्यूशन"],["Cooking","खाना बनाने का"],["Food","खाना खाने का"],["Sleep","सोने का"],["Loan repayment","उधार चुकाने का"],["Custom","अपना"]],
-sound:[["Beep","बीप"],["Chime","घंटी"],["Silent","बिना आवाज़"]],snooze:[["5","5"],["10","10"],["15","15"]]};
+sound:[["Beep","बीप"],["Chime","घंटी"],["Silent","🔇 Mute"]],snooze:[["5","5"],["10","10"],["15","15"]]};
 const opt=(set,v)=>{const o=OPT[set].find(x=>x[0]==v);return o?L(...o):esc(v)};
 // field: [key, English, Hindi, kind, required]
 const money=[["amt","Amount","रकम","money",1],["date","Date","तारीख","date",1]];
@@ -208,19 +282,37 @@ ROUTINE:["Activity","काम",[["act","Activity","काम","act",1],["name",
 ALARM:["Alarm","अलार्म",[["name","Title","नाम","text",1],["kind","Type","किस लिए","kind",1],["time","Time","समय","time",1],["date","Date (for one-time alarm)","तारीख (एक बार के लिए)","date"],["days","Repeat days","किस दिन","days"],["sound","Sound","आवाज़","sound",1],["vib","Vibration","वाइब्रेशन","check"],["snooze","Snooze (minutes)","स्नूज़ (मिनट)","snooze",1]]],
 SUBJECT:["Subject","विषय",[["name","Subject name","विषय का नाम","text",1]]],
 TOPIC:["Topic","टॉपिक",[["chapter","Chapter","अध्याय","text",1],["name","Topic","टॉपिक","text",1]]],
-STUDENT:["Student","विद्यार्थी",[["name","Student name","विद्यार्थी का नाम","text",1],["cls","Class","कक्षा","text",1],["school","School","स्कूल","text"],["subjects","Subjects","विषय","text",1],["phone","Parent phone (optional)","अभिभावक का फ़ोन (ज़रूरी नहीं)","tel"],["amt","Monthly fee","महीने की फ़ीस","money",1],["date","Teaching start date","पढ़ाना कब शुरू किया","date",1],["days","Teaching days","पढ़ाने के दिन","days",1],["time","Teaching time","समय","time",1]]],
+STUDENT:["Student","विद्यार्थी",[["name","Student name","विद्यार्थी का नाम","text",1],["cls","Class","कक्षा","text",1],["school","School","स्कूल","text"],["subjects","Subjects","विषय","text",1],["guardian","Guardian name","अभिभावक का नाम","text"],["phone","Guardian phone","अभिभावक का फ़ोन","tel"],["amt","Monthly fee","महीने की फ़ीस","money",1],["date","Teaching start date","पढ़ाना कब शुरू किया","date",1],["days","Teaching days","पढ़ाने के दिन","days",1],["time","Teaching time","समय","time",1]]],
 COACHING:["Coaching","कोचिंग",[["name","Institute name","कोचिंग का नाम","text",1],["teacher","Teacher","शिक्षक","text"],["subjects","Subjects","विषय","text",1],["batch","Batch","बैच","text"],["time","Class time","क्लास का समय","time",1],["amt","Monthly fee","महीने की फ़ीस","money",1],["date","Joining date","कब जुड़े","date",1]]],
 FEE:["Fee payment","फ़ीस की रकम",money]};
 const loan=t=>t=="BORROW"||t=="LEND",paid=i=>sum(kids(i,"REPAY"));
-const feeDue=e=>{const a=new Date(e.date+"T00:00"),n=new Date();let m=(n.getFullYear()-a.getFullYear())*12+n.getMonth()-a.getMonth()+1;return e.date>today()?0:m*e.amt};
-const pending=e=>Math.max(0,feeDue(e)-sum(kids(e.id,"FEE")));
+const nowM=()=>today().slice(0,7),isM=v=>/^\d{4}-(0[1-9]|1[0-2])$/.test(v);
+const nextM=(m,n=1)=>{const t=+m.slice(0,4)*12+ +m.slice(5)-1+n;return Math.floor(t/12)+"-"+String(t%12+1).padStart(2,"0")};
+const mName=(m,o={month:"short",year:"numeric"})=>new Date(m+"-01T00:00").toLocaleDateString(lang=="hi"?"hi-IN":"en-IN",o);
+const startM=e=>{const m=String(e.date).slice(0,7),low=nextM(nowM(),-600);return !isM(m)?nowM():m<low?low:m};
+// months before r.until keep the older fee r.amt
+const feeFor=(e,m)=>{const r=(e.rates||[]).filter(r=>m<r.until).sort((a,b)=>a.until.localeCompare(b.until))[0];return r?r.amt:e.amt};
+function ledger(e,skip=0){
+ const pays=kids(e.id,"FEE").filter(x=>x.id!=skip),a=startM(e);let z=(+today().slice(0,4)+3)+"-12";
+ pays.forEach(x=>{if(x.month>z)z=x.month});
+ const rows=new Map();let pool=0;
+ for(let m=a;m<=z;m=nextM(m))rows.set(m,{m,fee:feeFor(e,m),paid:0});
+ pays.forEach(x=>{const r=rows.get(x.month);if(r)r.paid+=x.amt;else pool+=x.amt});
+ rows.forEach(r=>{if(r.paid>r.fee){pool+=r.paid-r.fee;r.paid=r.fee}});
+ // payments saved without a month clear the oldest dues first
+ rows.forEach(r=>{const t=Math.min(pool,r.fee-r.paid);r.paid+=t;pool-=t;r.left=r.fee-r.paid});
+ return rows;
+}
+const dueRows=e=>[...ledger(e).values()].filter(r=>r.m<=nowM());
+const feeDue=e=>{if(e.type=="STUDENT")return sum(dueRows(e).map(r=>({amt:r.fee})));const a=new Date(e.date+"T00:00"),n=new Date();let m=(n.getFullYear()-a.getFullYear())*12+n.getMonth()-a.getMonth()+1;return e.date>today()?0:m*e.amt};
+const pending=e=>e.type=="STUDENT"?dueRows(e).reduce((t,r)=>t+r.left,0):Math.max(0,feeDue(e)-sum(kids(e.id,"FEE")));
 const btn=(icon,label,js,cls="")=>`<button class="${cls}" onclick="${js}">${ico(icon)}${label}</button>`;
 const actions=e=>`<div class="row" style="margin-top:10px">${btn("edit",L("Edit","बदलें"),`openForm('${e.type}',${e.parent||0},${e.id})`)}${btn("del",L("Delete","हटाएँ"),`del(this,${e.id})`)}</div>`;
 const item=(icon,title,info,extra="")=>`<div class="card"><div class="head"><span class="ic">${ico(icon)}</span><div style="min-width:0"><b>${title}</b><div class="m">${info}</div></div></div>${extra}</div>`;
 const stat=(label,val,icon,a="#2F7DF6",b="#22C58B")=>`<div class="card head"><span class="ic" style="--a:${a};--b:${b}">${ico(icon)}</span><div><div class="m">${label}</div><div class="big">${val}</div></div></div>`;
 const empty=()=>`<p class="m">${L("Nothing here yet.","अभी यहाँ कुछ नहीं है।")}</p>`;
 const add=(t,label,parent=0)=>btn("plus",label,`openForm('${t}',${parent})`,"p");
-const segs=(n,list)=>`<div class="seg">${list.map(([k,e,h])=>`<button class="${seg[n]==k?"sel":""}" onclick="seg[${n}]='${k}';render()">${L(e,h)}</button>`).join("")}</div>`;
+const segs=(n,list)=>`<div class="seg">${list.map(([k,e,h])=>`<button class="${seg[n]==k?"sel":""}" onclick="seg[${n}]='${k}';anim='in-list';render()">${L(e,h)}</button>`).join("")}</div>`;
 const columns=(vals,labels,fmt)=>{const m=Math.max(1,...vals);return `<div class="cols">${vals.map((v,i)=>`<div>${v?fmt(v):""}<i style="height:${Math.max(0,v)/m*70}px"></i>${labels[i]}</div>`).join("")}</div>`};
 const totals=()=>{const o={F:sum(of("FAMILY")),X:sum(of("EXPENSE")),B:sum(of("BORROW")),Le:sum(of("LEND")),rb:0,rl:0};
  of("BORROW").forEach(e=>o.rb+=paid(e.id));of("LEND").forEach(e=>o.rl+=paid(e.id));
@@ -232,9 +324,11 @@ const marks=(e,list)=>{const cur=kids(e.id,"ATT").find(a=>a.date==today())?.stat
 const PA=[["P","Present","उपस्थित"],["A","Absent","अनुपस्थित"],["H","Holiday","छुट्टी"]];
 const history=(id,type)=>kids(id,type).sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<div style="margin-top:10px;border-top:1px solid #8883;padding-top:8px">${esc(x.date)} • <b>${rs(x.amt)}</b>${actions(x)}</div>`).join("");
 const nextAlarms=()=>of("ALARM").filter(a=>a.on!==false&&(a.days.length||!a.date||a.date>=today())).sort((a,b)=>a.time.localeCompare(b.time));
+function greet(){const h=new Date().getHours();return h>=5&&h<12?L("Good morning","सुप्रभात"):h>=12&&h<17?L("Good afternoon","शुभ दोपहर"):h>=17&&h<21?L("Good evening","शुभ संध्या"):L("Good night","शुभ रात्रि")}
+addEventListener("visibilitychange",()=>{if(!document.hidden&&!fm)render()});
 function home(){
  const t=totals(),coach=of("COACHING").map(c=>{const s=kids(c.id,"ATT").find(a=>a.date==today())?.status;return `${esc(c.name)}: ${s?L(...PA.find(x=>x[0]==s).slice(1)):L("not marked","दर्ज नहीं")}`}).join("<br>");
- return `<div class="card hero"><h3>${L("Hello","नमस्ते")}, ${esc(cfg.name||L("Student","विद्यार्थी"))}</h3><div class="m">${new Date().toLocaleDateString(lang=="hi"?"hi-IN":"en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</div><p class="m">${L("Available balance","उपलब्ध बैलेंस")}</p><b>${rs(t.bal)}</b></div>`+
+ return `<div class="card hero" style="position:relative"><button class="frb" onclick="openRooms()">🏠 ${L("Find my room","रूम खोजें")}</button><h3 style="margin-top:44px">${greet()}, ${esc(cfg.name||L("Student","विद्यार्थी"))}</h3><div class="m">${new Date().toLocaleDateString(lang=="hi"?"hi-IN":"en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</div><p class="m">${L("Available balance","उपलब्ध बैलेंस")}</p><b>${rs(t.bal)}</b></div>`+
  stat(L("Money from family","परिवार से मिले पैसे"),rs(t.F),"family")+stat(L("Total expenses","कुल खर्च"),rs(t.X),"expense","#f0603f","#f5a524")+stat(L("Remaining savings","बची हुई बचत"),rs(t.F-t.X),"save")+stat(L("Borrowed, still to repay","लौटाना बाकी"),rs(t.B-t.rb),"borrow","#7B61FF","#b06bff")+stat(L("Lent, still to recover","वापस लेना बाकी"),rs(t.Le-t.rl),"lend","#0891b2","#2FC6F6")+stat(L("Pending tuition fees","बाकी ट्यूशन फ़ीस"),rs(t.tp),"wallet")+stat(L("Studied today","आज की पढ़ाई"),hrs(studied(today())),"study")+
  item("check",L("Today's coaching attendance","आज की कोचिंग हाज़िरी"),coach||L("No coaching added","कोचिंग नहीं जोड़ी"))+
  item("bell",L("Alarms and reminders","अलार्म और रिमाइंडर"),nextAlarms().slice(0,3).map(a=>`${esc(a.time)} • ${esc(a.name)}`).join("<br>")||L("None set","कोई नहीं"))+
@@ -246,7 +340,7 @@ function moneyPage(){
  let list=of(k).sort((a,b)=>b.date.localeCompare(a.date));
  if(loan(k)){const b=k=="BORROW";h+=stat(b?L("You owe","आपको लौटाना है"):L("Friends owe you","दोस्तों से लेना है"),rs(b?t.B-t.rb:t.Le-t.rl),b?"borrow":"lend")+stat(b?L("Borrowed money I paid back","लिया हुआ उधार, जो लौटा दिया"):L("Lent money I got back","दिया हुआ उधार, जो वापस मिला"),rs(b?t.rb:t.rl),"check")}
  else{
-  h+=`<select onchange="period=this.value;render()">${[["today","Today","आज"],["week","Last 7 days","पिछले 7 दिन"],["month","This month","इस महीने"],["year","This year","इस साल"],["all","All time","सारा समय"]].map(([v,e,hi])=>`<option value="${v}" ${period==v?"selected":""}>${L(e,hi)}</option>`).join("")}</select>`;
+  h+=`<div class="seg">${[["today","Today","आज"],["week","7 days","7 दिन"],["month","Month","महीना"],["year","Year","साल"],["all","All","सब"]].map(([v,e,hi])=>`<button class="${period==v?"sel":""}" onclick="period='${v}';render()">${L(e,hi)}</button>`).join("")}</div>`;
   list=list.filter(inPeriod);const tot=sum(list);h+=stat(L("Total","कुल"),rs(tot),"wallet");
   if(k=="EXPENSE"&&tot)h+=`<div class="card">${OPT.cat.map(c=>{const s=sum(list.filter(e=>e.cat==c[0]));return s?`<div>${L(...c)} ${rs(s)}</div><div class="bar"><i style="width:${s/tot*100}%"></i></div>`:""}).join("")}</div>`;
  }
@@ -257,18 +351,267 @@ function moneyPage(){
    `<div style="margin-top:10px">${left>0?btn("repay",L("Add repayment","रकम चुकाई"),`openForm('REPAY',${e.id})`):`<b>✓ ${L("Fully paid","पूरा चुकता")}</b>`}</div>${history(e.id,"REPAY")}${actions(e)}`)}).join(""):empty();
  return h;
 }
+let feeYear=today().slice(0,4),feeScroll=null;
+const mKeys=()=>Array.from({length:12},(_,i)=>feeYear+"-"+String(i+1).padStart(2,"0"));
+const yearRange=()=>{const c=+today().slice(0,4);return[Math.min(c-5,+feeYear,...of("STUDENT").map(e=>+startM(e).slice(0,4))),c+3]};
+function yearBar(y,lo,hi,step,open=""){
+ return `<div class="yr"><button aria-label="${L("Previous year","पिछला साल")}" ${y<=lo?"disabled":""} onclick="${step}(-1)">‹</button><button class="mid" ${open?`onclick="${open}"`:""}>${y}${open?" <small>▼</small>":""}</button><button aria-label="${L("Next year","अगला साल")}" ${y>=hi?"disabled":""} onclick="${step}(1)">›</button></div>`;
+}
+const stepYear=n=>{feeYear=String(+feeYear+n);render()};
+const yearPick=()=>yearBar(+feeYear,...yearRange(),"stepYear","yearSheet()");
+let sh=null;
+function showSheet(html){
+ let el=document.getElementById("sheet");
+ if(!el){el=document.createElement("div");el.id="sheet";el.addEventListener("click",e=>{if(e.target===el)closeSheet()});document.body.appendChild(el)}
+ clearTimeout(el.timer);
+ const was=el.classList.contains("open")&&!el.classList.contains("bye"),y=was?el.firstChild.scrollTop:0;
+ el.className=was?"open still":"open";el.innerHTML=`<div class="panel" role="dialog" aria-modal="true"><div class="grip"></div>${html}</div>`;el.firstChild.scrollTop=y;
+}
+function closeSheet(){
+ const el=document.getElementById("sheet");sh=null;if(!el||!el.classList.contains("open"))return;
+ if(still()){el.className="";return}
+ el.classList.add("bye");el.timer=setTimeout(()=>el.className="",210);
+}
+function yearSheet(){
+ const[lo,hi]=yearRange();
+ showSheet(`<h3>${L("Choose year","साल चुनें")}</h3><div class="pick">${Array.from({length:hi-lo+1},(_,i)=>hi-i).map(y=>`<button class="${y==feeYear?"sel":""}" onclick="feeYear='${y}';closeSheet();render()">${y}</button>`).join("")}</div>${btn("close",L("Close","बंद करें"),"closeSheet()")}`);
+}
+// fee timeline: change month list u, and one more fee amount than changes
+function timeline(e){const r=[...(e.rates||[])].sort((a,b)=>a.until.localeCompare(b.until));return{u:r.map(x=>x.until),a:[...r.map(x=>x.amt),e.amt]}}
+function storeTimeline(e,u,a){
+ for(let i=u.length-1;i>=0;i--)if(a[i]==a[i+1]){u.splice(i,1);a.splice(i+1,1)}
+ e.amt=a[a.length-1];e.rates=u.map((until,i)=>({until,amt:a[i]}));
+}
+function setFee(e,from,amt){
+ const{u,a}=timeline(e);
+ if(from<=startM(e))a[0]=amt;
+ else{const i=u.filter(m=>m<=from).length;if(u[i-1]==from)a[i]=amt;else{u.splice(i,0,from);a.splice(i+1,0,amt)}}
+ storeTimeline(e,u,a);
+}
+function rateSheet(id){
+ const e=byId(id),m=nowM()<startM(e)?startM(e):nowM();
+ sh={id,month:m,year:+m.slice(0,4),amt:String(feeFor(e,m)/100),err:""};drawRate();
+}
+const rateYear=n=>{sh.year+=n;drawRate()};
+const bump=n=>{sh.amt=String((Math.round((+sh.amt||0)*100)+n*100)/100);sh.err="";drawRate()};
+function preview(){
+ const e=byId(sh.id),{u}=timeline(e),next=u.find(m=>m>sh.month),v=Math.round((+sh.amt||0)*100);
+ return `${mName(sh.month)} ${L("onwards","से")}: ${rs(feeFor(e,sh.month))} → <b>${rs(v)}</b>${next?`<br>${L("Applies until the next change in","अगले बदलाव तक लागू:")} ${mName(next)}`:""}`;
+}
+function drawRate(){
+ const e=byId(sh.id),{u,a}=timeline(e),s=startM(e);
+ const months=Array.from({length:12},(_,i)=>sh.year+"-"+String(i+1).padStart(2,"0")).map(m=>`<button class="${m==sh.month?"sel":""}" ${m<s?"disabled":""} onclick="sh.month='${m}';sh.err='';drawRate()"><b>${mName(m,{month:"short"})}</b><span>${m<s?"–":rs(feeFor(e,m)).replace(/\.00$/,"")}</span></button>`).join("");
+ const log=[s,...u.filter(m=>m>s)].map(m=>{const i=u.indexOf(m);return `<tr><td>${mName(m)} ${L("onwards","से")}</td><td><b>${rs(feeFor(e,m))}</b></td><td>${i>=0?`<button style="width:auto;margin:0 0 0 auto;padding:4px 10px" aria-label="${L("Remove change","बदलाव हटाएँ")}" onclick="dropFee(${i})">✕</button>`:""}</td></tr>`}).join("");
+ showSheet(`<h3>${L("Change fee","फ़ीस बदलें")} • ${esc(e.name)}</h3><div class="m">${L("From which month?","किस महीने से?")}</div>${yearBar(sh.year,+s.slice(0,4),+today().slice(0,4)+3,"rateYear")}<div class="pick">${months}</div>
+ <label class="f">${L("New monthly fee","नई महीने की फ़ीस")}</label><input id="r_amt" inputmode="decimal" maxlength="13" value="${esc(sh.amt)}" oninput="sh.amt=this.value.replace(/,/g,'');document.getElementById('r_pre').innerHTML=preview()">
+ <div class="row">${[50,100,200,500].map(n=>`<button onclick="bump(${n})">+${n}</button>`).join("")}</div>
+ <p class="m" id="r_pre">${preview()}</p><p style="color:#e5484d;margin:0 0 8px">${esc(sh.err)}</p>${btn("check",L("Save new fee","नई फ़ीस सेव करें"),"saveFee()","p")}
+ <div class="m" style="margin-top:8px">${L("Fee history","फ़ीस का इतिहास")}</div><table class="tbl" style="margin-bottom:12px">${log}</table>${btn("close",L("Close","बंद करें"),"closeSheet()")}`);
+}
+function saveFee(){
+ const r=String(sh.amt).trim(),v=Math.round(r*100);
+ if(!/^\d{1,10}(\.\d{1,2})?$/.test(r)||v<=0){sh.err=L("Enter a valid amount","सही रकम लिखें");return drawRate()}
+ const e=byId(sh.id),m=sh.month;setFee(e,m,v);save();closeSheet();render();toast(`${mName(m)} ${L("onwards","से")}: ${rs(v)}`);
+}
+function dropFee(i){const e=byId(sh.id),{u,a}=timeline(e);u.splice(i,1);a.splice(i+1,1);storeTimeline(e,u,a);save();render();drawRate()}
+function monthSummary(){
+ const all=of("STUDENT").map(e=>ledger(e));if(!all.length)return "";
+ let P=0,D=0;
+ const rows=mKeys().map(m=>{let p=0,d=0;all.forEach(l=>{const r=l.get(m);if(r){p+=r.paid;if(m<=nowM())d+=r.left}});P+=p;D+=d;return `<tr><td>${mName(m,{month:"long"})}</td><td>${p?rs(p):"–"}</td><td style="${d?"color:#e5484d;font-weight:700":""}">${d?rs(d):"–"}</td></tr>`}).join("");
+ return `<div class="card"><b>${L("All students, month by month","सभी विद्यार्थियों का महीने का हिसाब")}</b>${yearPick()}<table class="tbl"><tr><th>${L("Month","महीना")}</th><th>${L("Paid","मिली")}</th><th>${L("Dues","बाकी")}</th></tr>${rows}<tr><td><b>${L("Total","कुल")}</b></td><td><b>${rs(P)}</b></td><td><b>${rs(D)}</b></td></tr></table></div>`;
+}
+function feeBox(e){
+ const l=ledger(e),dues=[];let P=0,D=0;
+ const cells=mKeys().map(m=>{
+  const r=l.get(m),name=mName(m,{month:"short"});
+  if(!r)return `<button disabled>${name}<span>–</span></button>`;
+  P+=r.paid;let cls="",txt=L("Upcoming","आगे");
+  if(!r.left){cls="ok";txt=L("✓ Paid","✓ चुकता")}
+  else if(r.paid){cls="part";txt=`${L("Due","बाकी")} ${rs(r.left).replace(/\.00$/,"")}`}
+  else if(m<=nowM()){cls="due";txt=L("Unpaid","बाकी")}
+  if(m<=nowM()&&r.left){D+=r.left;dues.push(name)}
+  return `<button class="${cls}" onclick="openFee(${e.id},'${m}')"><b>${name}</b><span>${txt}</span></button>`}).join("");
+ return `<div><b>${L("Monthly fee","महीने की फ़ीस")}: ${rs(feeFor(e,nowM()<startM(e)?startM(e):nowM()))}</b>${timeline(e).u.filter(m=>m>nowM()&&m>startM(e)).map(m=>`<div class="m">${mName(m)} ${L("onwards","से")} ${rs(feeFor(e,m))}</div>`).join("")}<div style="margin-top:8px">${btn("plus",L("Increase / change fee","फ़ीस बढ़ाएँ / बदलें"),`rateSheet(${e.id})`,"p")}</div>${yearPick()}<div class="months">${cells}</div>
+ <div class="m">${feeYear}: ${L("Paid","मिली")} ${rs(P)} • ${L("Dues","बाकी")} ${rs(D)}${dues.length?"<br>"+L("Unpaid months","बाकी महीने")+": "+dues.join(", "):""}<br>${L("Tap a month to record its fee.","फ़ीस दर्ज करने के लिए महीना दबाएँ।")}</div></div>`;
+}
+function openFee(id,month){
+ const r=ledger(byId(id)).get(month);
+ if(!r.left)return toast(L("Already paid. Change it in payment history below.","यह महीना पूरा चुकता है। बदलने के लिए नीचे हिसाब देखें।"));
+ openForm('FEE',id,0,{month,amt:r.left});
+}
+function monthField(v){
+ const o=byId(fm.id),list=[...ledger(byId(fm.parent),fm.id).values()].filter(r=>r.left>0||r.m==v);
+ const sel=v||(o?"":list[0]?.m)||"";
+ const card=(m,top,low)=>`<button type="button" data-m="${m}" class="${m==sel?"sel":""}" onclick="pickMonth('${m}')"><b>${top}</b><span>${low}</span></button>`;
+ return `<label class="f">${L("Fee for which month","किस महीने की फ़ीस")}</label><input type="hidden" id="f_month" value="${sel}"><div class="pick scroll">${o&&!o.month?card("",L("Auto","अपने आप"),L("oldest dues","पुराना बाकी")):""}${list.map(r=>card(r.m,mName(r.m),rs(r.left).replace(/\.00$/,""))).join("")}</div>`;
+}
+const markMonth=()=>{const box=app.children[tab],v=box.querySelector("#f_month").value;box.querySelectorAll("[data-m]").forEach(b=>b.classList.toggle("sel",b.dataset.m===v))};
+function pickMonth(m){
+ const box=app.children[tab],h=box.querySelector("#f_month"),r=ledger(byId(fm.parent),fm.id).get(m);
+ h.value=m;if(r)box.querySelector("#f_amt").value=r.left/100;markMonth();h.dispatchEvent(new Event("change",{bubbles:true}));
+}
+const payments=e=>{const list=kids(e.id,"FEE").sort((a,b)=>String(b.month||b.date).localeCompare(String(a.month||a.date)));return list.length?`<details style="margin-top:10px"><summary>${L("Payment history","भुगतान का हिसाब")} (${list.length})</summary>${list.map(x=>`<div style="margin-top:10px;border-top:1px solid #8883;padding-top:8px">${x.month?"<b>"+mName(x.month)+"</b> • ":""}<b>${rs(x.amt)}</b> • ${L("received","मिली")} ${esc(x.date)}${actions(x)}</div>`).join("")}</details>`:""};
+let openStu=null,listY=0,anim="",sumOpen=false;
+function openStudent(id){
+ listY=app.children[tab].scrollTop;openStu=id;anim="in-detail";feeYear=today().slice(0,4);
+ if(!window.history.state?.stu)window.history.pushState({stu:id},"");
+ render();app.children[tab].scrollTop=0;
+}
+function showList(){if(openStu===null&&openSub===null)return;openStu=openSub=null;fm=null;closeSheet();anim="in-list";render();app.children[2].scrollTop=listY}
+const closeStudent=()=>window.history.state?.stu?window.history.back():showList();
+addEventListener("popstate",()=>{if(cfg.focus)return window.history.pushState({stu:"sub",lock:1},"");showList()});
+const badge=e=>{const d=pending(e);return d?["red",L("Dues","बाकी"),rs(d).replace(/\.00$/,"")]:startM(e)>nowM()?["grey",L("New","नया"),""]:["green","✓ "+L("Paid","चुकता"),""]};
+function studentRow(e,i){
+ const[c,t,v]=badge(e);
+ return `<button class="card stu ${c}" style="--i:${Math.min(i+2,10)}" onclick="openStudent(${e.id})"><span class="av">${esc([...String(e.name||"?")][0].toUpperCase())}</span><span class="who"><b>${esc(e.name)}</b><span class="m">${L("Class","कक्षा")} ${esc(e.cls)}</span><span class="m">${esc(e.guardian||L("Guardian not added","अभिभावक नहीं जोड़ा"))}</span>${e.phone?`<span class="m">☎ ${esc(e.phone)}</span>`:""}</span><span class="badge">${t}${v?`<b>${v}</b>`:""}</span></button>`;
+}
+function tuitionList(head){
+ const t=totals(),list=of("STUDENT"),due=list.filter(e=>pending(e)).length,sum_=monthSummary();
+ return `<div class="${anim=="in-list"?anim:""}">${head}${stat(L("Tuition income received","ट्यूशन से मिली कमाई"),rs(t.tin),"wallet")}${stat(L("Pending fees","बाकी फ़ीस")+(due?` • ${due} ${L("students","विद्यार्थी")}`:""),rs(t.tp),"expense","#f0603f","#f5a524")}${add("STUDENT",L("Add student","विद्यार्थी जोड़ें"))}${list.map(studentRow).join("")||empty()}${sum_?`<details ${sumOpen?"open":""} ontoggle="sumOpen=this.open"><summary class="card">${L("Month-wise report","महीने की रिपोर्ट")}</summary>${sum_}</details>`:""}</div>`;
+}
+function studentDetail(e){
+ const a=attendance(e.id),[c,t,v]=badge(e);
+ return `<div class="${anim=="in-detail"?anim:""}"><button style="--i:0;width:auto;border-radius:30px;padding:9px 18px" onclick="closeStudent()">‹ ${L("All students","सभी विद्यार्थी")}</button>
+ <div class="card hero" style="--i:1"><div class="head"><span class="av">${esc([...String(e.name||"?")][0].toUpperCase())}</span><div class="who"><b style="display:block;font-size:20px;color:#fff">${esc(e.name)}</b><span class="m">${L("Class","कक्षा")} ${esc(e.cls)}</span></div><span class="badge ${c}" style="background:${c=="red"?"#e5383f":c=="green"?"#0f9d6e":"#8b97ab"}">${t}${v?`<span style="font-size:13px">${v}</span>`:""}</span></div></div>
+ <div class="card" style="--i:2"><div class="m">${L("Guardian","अभिभावक")}</div><b>${esc(e.guardian||"–")}</b>${e.phone?`<br><a class="call" href="tel:${esc(String(e.phone).replace(/[^\d+]/g,""))}">☎ ${esc(e.phone)}</a>`:""}<p class="m">${esc(e.subjects)}${e.school?" • "+esc(e.school):""}<br>${days(e.days)} • ${esc(e.time)}</p></div>
+ <div class="card" style="--i:3">${feeBox(e)}<div class="m" style="margin:8px 0">${L("Total fees","कुल फ़ीस")} ${rs(feeDue(e))} • ${L("Paid","मिली")} ${rs(sum(kids(e.id,"FEE")))} • ${L("Pending","बाकी")} ${rs(pending(e))}</div>${btn("wallet",L("Record fee","फ़ीस दर्ज करें"),`openForm('FEE',${e.id})`)}${payments(e)}</div>
+ <div class="card" style="--i:4"><div class="m">${L("Present","उपस्थित")} ${a.P} • ${L("Absent","अनुपस्थित")} ${a.A} • ${L("Holiday","छुट्टी")} ${a.H} • ${L("Leave","अवकाश")} ${a.Lv}</div>${marks(e,[...PA,["L","Leave","अवकाश"]])}${actions(e)}</div></div>`;
+}
+let openSub=null,perfMode="day",perfDate=today(),pinErr="";
+const COL=["#2F7DF6","#22C58B","#7B61FF","#f5a524","#f0603f","#0891b2","#d946ef","#84cc16"];
+const short=s=>s<60?Math.round(s)+L("s","से"):s<3600?Math.floor(s/60)+L("m","मि"):hrs(s);
+const subColor=id=>{const i=of("SUBJECT").findIndex(x=>x.id==id);return i<0?"#8b97ab":COL[i%COL.length]};
+const subName=x=>byId(x.sub)?.name||x.sname||L("Free study","बिना विषय");
+const perfKey=()=>perfDate.slice(0,perfMode=="day"?10:perfMode=="month"?7:4);
+function perfStep(n){
+ const d=new Date(perfDate+"T00:00");
+ if(perfMode=="day")d.setDate(d.getDate()+n);else{d.setDate(1);if(perfMode=="month")d.setMonth(d.getMonth()+n);else d.setFullYear(d.getFullYear()+n)}
+ perfDate=iso(d);render();
+}
+const perfPick=()=>openCal(perfDate,perfMode,v=>{perfDate=v.length==4?v+"-01-01":v.length==7?v+"-01":v;render()});
+function bars(list){
+ const map=new Map();list.forEach(x=>{const k=subName(x),o=map.get(k)||{secs:0,c:subColor(x.sub)};o.secs+=x.secs;map.set(k,o)});
+ if(perfMode!="all")of("SUBJECT").forEach(e=>{if(!map.has(e.name))map.set(e.name,{secs:0,c:subColor(e.id)})});
+ const rows=[...map].sort((a,b)=>b[1].secs-a[1].secs),max=Math.max(1,...rows.map(r=>r[1].secs)),tot=list.reduce((t,x)=>t+x.secs,0);
+ return rows.map(([n,o])=>`<div class="sbar"><div><span>${esc(n)}</span><b>${short(o.secs)}${tot?" • "+Math.round(o.secs/tot*100)+"%":""}</b></div><div class="bar"><i style="--c:${o.c};width:${o.secs/max*100}%"></i></div></div>`).join("");
+}
+function trend(list){
+ if(perfMode=="day")return "";
+ const month=perfMode=="month",n=month?new Date(+perfDate.slice(0,4),+perfDate.slice(5,7),0).getDate():12;
+ const v=Array.from({length:n},(_,i)=>list.filter(x=>+x.date.slice(month?8:5,month?10:7)==i+1).reduce((t,x)=>t+x.secs,0)),m=Math.max(1,...v);
+ return `<div class="m" style="margin-top:14px">${month?L("Day by day","हर दिन"):L("Month by month","हर महीना")} • ${L("highest","सबसे ज़्यादा")} ${short(Math.max(...v))}</div><div class="trend">${v.map((x,i)=>`<div><i style="height:${x?Math.max(3,x/m*80):1}px"></i>${!month?new Date(2000,i,1).toLocaleDateString(lang=="hi"?"hi-IN":"en-IN",{month:"narrow"}):i%5==0?i+1:"&nbsp;"}</div>`).join("")}</div>`;
+}
+function performance(){
+ const k=perfKey(),list=of("SESSION").filter(x=>x.date.startsWith(k)),tot=list.reduce((t,x)=>t+x.secs,0),ok=list.filter(x=>x.done===true).length,no=list.filter(x=>x.done===false).length;
+ const title=perfMode=="day"?dateText(perfDate):perfMode=="month"?mName(k,{month:"long",year:"numeric"}):k;
+ return `<div class="card"><b>${L("My performance","मेरा प्रदर्शन")}</b><div class="seg" style="margin:10px 0 0">${[["day","Date","तारीख"],["month","Month","महीना"],["year","Year","साल"]].map(([v,e,h])=>`<button class="${perfMode==v?"sel":""}" onclick="perfMode='${v}';render()">${L(e,h)}</button>`).join("")}</div>
+ <div class="yr"><button aria-label="${L("Previous","पिछला")}" onclick="perfStep(-1)">‹</button><button class="mid" style="letter-spacing:0;font-size:15px" onclick="perfPick()">${title} <small>▼</small></button><button aria-label="${L("Next","अगला")}" onclick="perfStep(1)">›</button></div>
+ <div class="trio"><div><b>${short(tot)}</b><span>${L("Studied","पढ़ाई")}</span></div><div><b style="color:#0f9d6e">${ok}</b><span>${L("Tasks done","पूरे")}</span></div><div><b style="color:#e5383f">${no}</b><span>${L("Left midway","अधूरे")}</span></div></div>
+ ${bars(list)||`<p class="m">${L("Add a subject and start a timer to see your graph.","ग्राफ़ देखने के लिए विषय जोड़ें और टाइमर चलाएँ।")}</p>`}${trend(list)}</div>`;
+}
+function openSubject(id){
+ listY=app.children[tab].scrollTop;openSub=id;pinErr="";anim="in-detail";
+ if(!window.history.state?.stu)window.history.pushState({stu:"sub"},"");
+ render();app.children[tab].scrollTop=0;
+}
+const minsOf=e=>Math.min(180,Math.max(1,Math.round(+e.mins)||25));
+function setMins(id,v){const e=byId(id);e.mins=Math.min(180,Math.max(1,v));save();render()}
+const subRow=(e,i)=>{const t=of("SESSION").filter(x=>x.sub==e.id&&x.date==today()).reduce((a,x)=>a+x.secs,0),ts=kids(e.id,"TOPIC");
+ return `<button class="card stu" style="--st:${subColor(e.id)};--i:${Math.min(i+2,10)}" onclick="openSubject(${e.id})"><span class="av" style="background:${subColor(e.id)}">${esc([...String(e.name||"?")][0].toUpperCase())}</span><span class="who"><b>${esc(e.name)}</b><span class="m">${L("Today","आज")} ${short(t)} • ${ts.filter(x=>x.done).length}/${ts.length} ${L("topics","टॉपिक")}</span><span class="m">⏱ ${minsOf(e)} ${L("minutes","मिनट")}</span></span><span class="badge" style="background:#2F7DF6"><b>▶</b></span></button>`};
+function myStudy(head){
+ const done=of("TOPIC").filter(x=>x.done).length,all=of("TOPIC").length,sec=studied(today()),list=of("SUBJECT");
+ return `<div class="${anim=="in-list"?anim:""}">${head}${performance()}<h3>${L("My subjects","मेरे विषय")}</h3>${add("SUBJECT",L("Add subject","विषय जोड़ें"))}${list.map(subRow).join("")||empty()}
+ <div class="card"><div>${L("Today","आज")}: ${hrs(sec)} / ${cfg.target} ${L("hours","घंटे")}</div><div class="bar"><i style="width:${Math.min(100,sec/36/cfg.target)}%"></i></div><label class="f">${L("Daily target (hours)","रोज़ का लक्ष्य (घंटे)")}</label><input type="number" min="0.5" max="18" step="0.5" value="${cfg.target}" onchange="cfg.target=Math.min(18,Math.max(.5,+this.value||2));saveCfg();render()"></div>
+ <div class="card"><b>${L("Free study (no lock)","बिना लॉक पढ़ाई")}</b>${cfg.start?"":`<div style="display:flex;gap:8px;margin-top:10px">${[["fh",13,L("hours","घंटे")],["fm",60,L("minutes","मिनट")]].map(([k,n,t])=>`<select aria-label="${t}" onchange="cfg.${k}=+this.value;saveCfg()">${Array.from({length:n},(_,i)=>`<option value="${i}" ${(cfg[k]||0)==i?"selected":""}>${i} ${t}</option>`).join("")}</select>`).join("")}</div>`}<div class="timer" id="clock">00:00:00</div>${cfg.start?btn("close",L("Stop and save","रोकें और सेव करें"),"stopStudy()","p"):btn("study",L("Start study","पढ़ाई शुरू"),"startStudy((cfg.fh||0)*3600+(cfg.fm||0)*60)")}</div>
+ ${stat(L("Topics completed / pending","पूरे / बाकी टॉपिक"),`${done} / ${all-done}`,"check")}</div>`;
+}
+const voice=()=>cfg.voice||lang;
+function subjectDetail(e){
+ const ts=kids(e.id,"TOPIC"),mine=of("SESSION").filter(x=>x.sub==e.id),week=[6,5,4,3,2,1,0].map(n=>ago(n)),m=minsOf(e);
+ return `<div class="${anim=="in-detail"?anim:""}"><button style="--i:0;width:auto;border-radius:30px;padding:9px 18px" onclick="closeStudent()">‹ ${L("All subjects","सभी विषय")}</button>
+ <div class="card hero" style="--i:1"><h3 style="margin:4px 0">${esc(e.name)}</h3><div class="m">${L("Total study","कुल पढ़ाई")} ${short(mine.reduce((t,x)=>t+x.secs,0))}</div></div>
+ <div class="card" style="--i:2"><b>${L("Set study time (minutes)","पढ़ने का समय (मिनट)")}</b><div class="mins"><button aria-label="-5" onclick="setMins(${e.id},${m-5})">−</button><b>${m}</b><button aria-label="+5" onclick="setMins(${e.id},${m+5})">+</button></div>
+ <div class="chips" style="justify-content:center;margin:0 0 12px">${[1,15,25,30,45,60,90,120].map(v=>`<button class="${m==v?"sel":""}" onclick="setMins(${e.id},${v})">${v}</button>`).join("")}</div>
+ <div class="m">${L("Voice when the task is complete","काम पूरा होने पर आवाज़")}</div><div class="seg">${[["hi","हिन्दी"],["en","English"],["off","🔇 Mute"]].map(([v,n])=>`<button class="${voice()==v?"sel":""}" onclick="cfg.voice='${v}';saveCfg();render();celebrateSound()">${n}</button>`).join("")}</div>
+ ${btn("study",L("Start locked timer","लॉक टाइमर शुरू करें"),`startFocus(${e.id})`,"p")}<div class="m">${L("No stop button until time is over. Time counts only while this app is open on screen.","समय पूरा होने तक रोकने का बटन नहीं मिलेगा। समय तभी गिना जाएगा जब ऐप स्क्रीन पर खुला हो।")}</div></div>
+ <div class="card" style="--i:3"><b>${L("Parent PIN","माता-पिता का PIN")}</b><p class="m">${cfg.pin?L("PIN is on. Stopping early needs this PIN.","PIN चालू है। बीच में रोकने के लिए PIN चाहिए।"):L("Optional. Without a PIN, holding the emergency button for 10 seconds stops the timer.","ज़रूरी नहीं। PIN न हो तो इमरजेंसी बटन 10 सेकंड दबाने से टाइमर रुकेगा।")}</p><input id="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="${L("4-digit PIN","4 अंकों का PIN")}"><p style="color:#e5484d;margin:0">${esc(pinErr)}</p>${btn("check",cfg.pin?L("Remove PIN","PIN हटाएँ"):L("Set PIN","PIN लगाएँ"),"savePin()")}</div>
+ <div class="card" style="--i:4"><b>${L("Last 7 days","पिछले 7 दिन")}</b>${columns(week.map(d=>mine.filter(x=>x.date==d).reduce((t,x)=>t+x.secs,0)),week.map(d=>L(...DAYS[new Date(d+"T00:00").getDay()])),v=>short(v))}</div>
+ <div class="card" style="--i:5"><b>${L("Topics","टॉपिक")}</b>${ts.map(x=>`<div style="margin-top:10px"><label><input type="checkbox" ${x.done?"checked":""} onchange="toggle(${x.id},'done')"> ${esc(x.chapter)}: ${esc(x.name)}</label>${actions(x)}</div>`).join("")}<div style="margin-top:10px">${btn("plus",L("Add topic","टॉपिक जोड़ें"),`openForm('TOPIC',${e.id})`)}</div>${actions(e)}</div></div>`;
+}
+function savePin(){
+ const v=app.children[2].querySelector("#pin").value;
+ if(!/^\d{4}$/.test(v))pinErr=L("Enter 4 digits","4 अंक लिखें");
+ else if(cfg.pin&&v!=cfg.pin)pinErr=L("Wrong PIN","गलत PIN");
+ else{cfg.pin=cfg.pin?"":v;pinErr="";saveCfg()}
+ render();
+}
+// ---------- locked timer ----------
+let last=0,wake=null,hold=0,stored=0;
+const keep=()=>store("ssCfg",JSON.stringify(cfg));
+const stayAwake=()=>{if(navigator.wakeLock)navigator.wakeLock.request("screen").then(w=>wake=w,()=>{})};
+const freeze=on=>["top","app","nav"].forEach(i=>document.getElementById(i).inert=on);
+function startFocus(id){
+ const e=byId(id);if(cfg.start)stopStudy();audio();
+ try{speechSynthesis.speak(new SpeechSynthesisUtterance(""))}catch(x){}
+ cfg.focus={sub:id,name:e.name,total:minsOf(e)*60,ms:0,away:0,date:today()};keep();showFocus();
+}
+function showFocus(){
+ let el=document.getElementById("focus");if(!el){el=document.createElement("div");el.id="focus";document.body.appendChild(el)}
+ el.innerHTML=`<div class="m" style="color:#B8C7E0">🔒 ${L("Focus mode","फ़ोकस मोड")}</div><h2 style="margin:0">${esc(cfg.focus.name)}</h2><div class="dial" id="dial" style="--p:0"><div><b id="left"></b><span style="color:#B8C7E0">${L("remaining","बाकी")}</span></div></div><p>${L("Keep studying. The timer pauses if you leave this screen.","पढ़ते रहो। इस स्क्रीन से हटे तो टाइमर रुक जाएगा।")}</p><div id="away" style="color:#f5a524"></div>
+ ${cfg.pin?`<input id="stopPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="${L("Parent PIN","माता-पिता का PIN")}"><button onclick="pinStop()">${L("Stop with PIN","PIN से रोकें")}</button>`:`<button id="sos" style="background:#ffffff14;color:#fff">${L("Emergency: hold 10 seconds","इमरजेंसी: 10 सेकंड दबाकर रखें")}</button>`}`;
+ const sos=el.querySelector("#sos");
+ if(sos){sos.onpointerdown=()=>{clearTimeout(hold);hold=setTimeout(()=>endFocus(false),10000)};sos.onpointerup=sos.onpointerleave=sos.onpointercancel=()=>clearTimeout(hold)}
+ if(!window.history.state?.lock)window.history.pushState({stu:"sub",lock:1},"");
+ freeze(true);stayAwake();last=Date.now();focusTick();
+}
+function focusTick(){
+ const f=cfg.focus;if(!f)return;const now=Date.now();
+ // only time spent with the app on screen is counted
+ if(!document.hidden)f.ms+=Math.min(1500,Math.max(0,now-last));
+ last=now;
+ const left=Math.max(0,f.total-Math.floor(f.ms/1000));
+ const el=document.getElementById("left");if(!el)return;
+ el.textContent=(left>=3600?Math.floor(left/3600)+":":"")+pad(Math.floor(left%3600/60))+":"+pad(left%60);
+ document.getElementById("dial").style.setProperty("--p",Math.min(100,f.ms/10/f.total));
+ document.getElementById("away").textContent=f.away?L("Left the screen","स्क्रीन से हटे")+": "+f.away+"×":"";
+ if(now-stored>2000){stored=now;keep()}
+ if(f.ms>=f.total*1000)endFocus(true);
+}
+function pinStop(){const i=document.getElementById("stopPin");if(i.value===cfg.pin)endFocus(false);else{i.value="";toast(L("Wrong PIN","गलत PIN"))}}
+function endFocus(done){
+ const f=cfg.focus;if(!f)return;cfg.focus=null;keep();clearTimeout(hold);
+ const secs=done?f.total:Math.floor(f.ms/1000);
+ if(secs>0){data.push({id:nid++,type:"SESSION",date:f.date,secs,sub:f.sub,sname:f.name,done,parent:0});save()}
+ document.getElementById("focus")?.remove();freeze(false);wake?.release().catch(()=>{});wake=null;
+ if(window.history.state?.lock)window.history.back();
+ render();if(done)celebrate(f);
+}
+function celebrateSound(){
+ if(voice()=="off"){try{speechSynthesis.cancel()}catch(e){}return}
+ audio();
+ if(ac)[523,659,784,1047,784,1047,1319].forEach((f,i)=>{const t=ac.currentTime+i*.17,o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.28,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.9);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1)});
+ setTimeout(()=>{try{const u=new SpeechSynthesisUtterance(voice()=="hi"?"शाबाश! आपने अपना काम पूरा कर लिया।":"Well done! You completed your task.");u.lang=voice()=="hi"?"hi-IN":"en-IN";u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}},1500);
+}
+function celebrate(f){
+ const el=document.createElement("div");el.id="done";el.setAttribute("role","alertdialog");
+ el.innerHTML=`${Array.from({length:40},(_,i)=>`<span class="spark" style="left:${Math.random()*100}%;background:${COL[i%COL.length]};animation-delay:${Math.random()*1.2}s"></span>`).join("")}<div class="cup">🏆</div><h2 style="margin:0">${voice()=="hi"?"शाबाश! आपने अपना काम पूरा कर लिया":"You completed your task"}</h2><p>${esc(f.name)} • ${short(f.total)}</p><button class="p" onclick="this.parentNode.remove()">${L("OK","ठीक है")}</button>`;
+ document.body.appendChild(el);celebrateSound();if(navigator.vibrate)navigator.vibrate([200,100,200,100,400]);
+}
+document.addEventListener("visibilitychange",()=>{
+ const f=cfg.focus;if(!f)return;
+ if(document.hidden){f.away++;keep()}else{last=Date.now();stayAwake();focusTick()}
+});
+addEventListener("beforeunload",e=>{if(cfg.focus){keep();e.preventDefault();e.returnValue=""}});
 function studyPage(){
+ const sj=openSub!==null&&seg[2]=="study"?byId(openSub):null;
+ if(sj)return subjectDetail(sj);
+ const stu=openStu!==null&&seg[2]=="tuition"?byId(openStu):null;
+ if(stu)return studentDetail(stu);
  let h=segs(2,[["study","My study","मेरी पढ़ाई"],["tuition","Home tuition","होम ट्यूशन"],["coaching","Coaching","कोचिंग"]]);
  if(seg[2]=="study"){
-  const done=of("TOPIC").filter(x=>x.done).length,all=of("TOPIC").length,sec=studied(today());
-  h+=`<div class="card"><div class="timer" id="clock">00:00:00</div><div class="row">${cfg.start?btn("close",L("Stop and save","रोकें और सेव करें"),"stopStudy()","p"):btn("study",L("Start study","पढ़ाई शुरू"),"startStudy(0)","p")+btn("routine","Pomodoro 25","startStudy(1500)")}</div></div>`+
-  `<div class="card"><div>${L("Today","आज")}: ${hrs(sec)} / ${cfg.target} ${L("hours","घंटे")}</div><div class="bar"><i style="width:${Math.min(100,sec/36/cfg.target)}%"></i></div><label class="f">${L("Daily target (hours)","रोज़ का लक्ष्य (घंटे)")}</label><input type="number" min="0.5" max="18" step="0.5" value="${cfg.target}" onchange="cfg.target=Math.min(18,Math.max(.5,+this.value||2));saveCfg();render()"></div>`+
-  `<div class="card"><b>${L("Weekly report (hours)","हफ़्ते की रिपोर्ट (घंटे)")}</b>${columns([6,5,4,3,2,1,0].map(n=>studied(ago(n))),[6,5,4,3,2,1,0].map(n=>L(...DAYS[new Date(ago(n)+"T00:00").getDay()])),v=>(v/3600).toFixed(1))}</div>`+
-  stat(L("Topics completed / pending","पूरे / बाकी टॉपिक"),`${done} / ${all-done}`,"check")+add("SUBJECT",L("Add subject","विषय जोड़ें"));
-  h+=of("SUBJECT").map(s=>{const ts=kids(s.id,"TOPIC"),d=ts.filter(x=>x.done).length;return item("study",esc(s.name),`${d}/${ts.length} ${L("done","पूरे")}`,`<div class="bar" style="margin-top:8px"><i style="width:${ts.length?d/ts.length*100:0}%"></i></div>${ts.map(x=>`<div style="margin-top:10px"><label><input type="checkbox" ${x.done?"checked":""} onchange="toggle(${x.id},'done')"> ${esc(x.chapter)}: ${esc(x.name)}</label>${actions(x)}</div>`).join("")}<div style="margin-top:10px">${btn("plus",L("Add topic","टॉपिक जोड़ें"),`openForm('TOPIC',${s.id})`)}</div>${actions(s)}`)}).join("");
+  return myStudy(h);
  }else if(seg[2]=="tuition"){
-  const t=totals();h+=stat(L("Tuition income received","ट्यूशन से मिली कमाई"),rs(t.tin),"wallet")+stat(L("Pending fees","बाकी फ़ीस"),rs(t.tp),"expense")+add("STUDENT",L("Add student","विद्यार्थी जोड़ें"));
-  h+=of("STUDENT").map(e=>{const a=attendance(e.id);return item("family",`${esc(e.name)} • ${esc(e.cls)}`,`${esc(e.subjects)}${e.school?" • "+esc(e.school):""}<br>${days(e.days)} • ${esc(e.time)}${e.phone?"<br>☎ "+esc(e.phone):""}<br>${L("Present","उपस्थित")} ${a.P} • ${L("Absent","अनुपस्थित")} ${a.A} • ${L("Holiday","छुट्टी")} ${a.H} • ${L("Leave","अवकाश")} ${a.Lv}<br>${L("Total fees","कुल फ़ीस")} ${rs(feeDue(e))} • ${L("Paid","मिली")} ${rs(sum(kids(e.id,"FEE")))} • ${L("Pending","बाकी")} ${rs(pending(e))}`,marks(e,[...PA,["L","Leave","अवकाश"]])+`<div style="margin-top:10px">${btn("wallet",L("Record fee","फ़ीस दर्ज करें"),`openForm('FEE',${e.id})`)}</div>${history(e.id,"FEE")}${actions(e)}`)}).join("")||empty();
+  return tuitionList(h);
  }else{
   h+=add("COACHING",L("Add coaching","कोचिंग जोड़ें"));
   h+=of("COACHING").map(e=>{const a=attendance(e.id),n=a.P+a.A;return item("study",esc(e.name),`${esc(e.subjects)} • ${esc(e.teacher)} ${esc(e.batch)} • ${esc(e.time)}<br>${L("Classes","क्लास")} ${n} • ${L("Attended","गए")} ${a.P} • ${L("Missed","छूटी")} ${a.A} • ${n?Math.round(a.P/n*100):0}%<br>${L("Fee paid","फ़ीस दी")} ${rs(sum(kids(e.id,"FEE")))} • ${L("Remaining","बाकी")} ${rs(pending(e))}`,marks(e,PA)+`<div style="margin-top:10px">${btn("wallet",L("Record fee","फ़ीस दर्ज करें"),`openForm('FEE',${e.id})`)}</div>${history(e.id,"FEE")}${actions(e)}`)}).join("")||empty();
@@ -287,7 +630,7 @@ function routinePage(){
  }
  return h;
 }
-const csv=()=>{const cols=["type","date","amt","name","note","cat","src","status","secs","time","parent","id"];return [cols.join(",")].concat(data.map(e=>cols.map(c=>{let v=c=="amt"&&e.amt?e.amt/100:e[c]??"";v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return `"${v.replace(/"/g,'""')}"`}).join(","))).join("\n")};
+const csv=()=>{const cols=["type","date","month","sname","done","guardian","phone","amt","name","note","cat","src","status","secs","time","parent","id"];return [cols.join(",")].concat(data.map(e=>cols.map(c=>{let v=c=="amt"&&e.amt?e.amt/100:e[c]??"";v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return `"${v.replace(/"/g,'""')}"`}).join(","))).join("\n")};
 function profilePage(){
  const t=totals(),m=[5,4,3,2,1,0].map(n=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-n);return iso(d).slice(0,7)});
  const c=of("COACHING").map(x=>attendance(x.id)),p=c.reduce((s,a)=>s+a.P,0),n=c.reduce((s,a)=>s+a.P+a.A,0);
@@ -305,6 +648,44 @@ function profilePage(){
 const PAGES=[home,moneyPage,studyPage,routinePage,profilePage];
 const TABS=[["home","Home","होम"],["money","Money","पैसे"],["study","Study","पढ़ाई"],["routine","Routine","दिनचर्या"],["profile","Profile","प्रोफ़ाइल"]];
 const top_=document.getElementById("top");
+const dateText=v=>v?new Date(v+"T00:00").toLocaleDateString(lang=="hi"?"hi-IN":"en-IN",{weekday:"short",day:"numeric",month:"short",year:"numeric"}):L("Choose date","तारीख चुनें");
+let cal=null;
+function openCal(value,mode,done,clear=false){
+ const v=value||today();cal={mode,view:mode=="day"?"day":mode=="month"?"month":"year",sel:value,y:+v.slice(0,4),m:+v.slice(5,7)||1,done,clear};drawCal();
+}
+const pad=n=>String(n).padStart(2,"0");
+function calStep(n){
+ if(cal.view=="day"){const d=new Date(cal.y,cal.m-1+n,1);cal.y=d.getFullYear();cal.m=d.getMonth()+1}else cal.y+=cal.view=="year"?n*12:n;
+ drawCal();
+}
+function calDone(v){const f=cal.done;closeSheet();f(v)}
+function calPick(n){
+ if(cal.view=="year"){cal.y=n;if(cal.mode=="year")return calDone(String(n));cal.view="month"}
+ else if(cal.view=="month"){cal.m=n;if(cal.mode=="month")return calDone(cal.y+"-"+pad(n));cal.view="day"}
+ else return calDone(cal.y+"-"+pad(cal.m)+"-"+pad(n));
+ drawCal();
+}
+function drawCal(){
+ const c=cal,sel=String(c.sel||""),mn=i=>new Date(2000,i,1).toLocaleDateString(lang=="hi"?"hi-IN":"en-IN",{month:"short"});
+ let title,body;
+ if(c.view=="day"){
+  title=mName(c.y+"-"+pad(c.m),{month:"long",year:"numeric"});
+  const first=new Date(c.y,c.m-1,1).getDay(),n=new Date(c.y,c.m,0).getDate();
+  body=`<div class="cal">${DAYS.map(d=>`<span>${L(...d)}</span>`).join("")}${"<span></span>".repeat(first)}${Array.from({length:n},(_,i)=>{const v=c.y+"-"+pad(c.m)+"-"+pad(i+1);return `<button class="${v==sel?"sel":""} ${v==today()?"now":""}" onclick="calPick(${i+1})">${i+1}</button>`}).join("")}</div>`;
+ }else if(c.view=="month"){
+  title=String(c.y);
+  body=`<div class="pick">${Array.from({length:12},(_,i)=>`<button class="${sel.startsWith(c.y+"-"+pad(i+1))?"sel":""}" onclick="calPick(${i+1})">${mn(i)}</button>`).join("")}</div>`;
+ }else{
+  const a=c.y-((c.y-2020)%12+12)%12;title=a+" – "+(a+11);
+  body=`<div class="pick">${Array.from({length:12},(_,i)=>`<button class="${sel.startsWith(String(a+i))?"sel":""}" onclick="calPick(${a+i})">${a+i}</button>`).join("")}</div>`;
+ }
+ const up=c.view=="day"?"month":"year";
+ showSheet(`<div class="yr"><button aria-label="${L("Previous","पिछला")}" onclick="calStep(-1)">‹</button><button class="mid" style="letter-spacing:0" onclick="cal.view='${up}';drawCal()">${title} ${c.view=="year"?"":"<small>▼</small>"}</button><button aria-label="${L("Next","अगला")}" onclick="calStep(1)">›</button></div>${body}${c.mode=="day"?btn("check",L("Today","आज"),"calDone(today())","p"):""}${c.clear?btn("del",L("Clear date","तारीख हटाएँ"),"calDone('')"):""}${btn("close",L("Close","बंद करें"),"closeSheet()")}`);
+}
+const syncDates=()=>app.children[tab].querySelectorAll("[data-date]").forEach(b=>b.querySelector("b").textContent=dateText(app.children[tab].querySelector("#"+b.dataset.date).value));
+function formDate(id,clear){
+ openCal(app.children[tab].querySelector("#"+id).value,"day",v=>{const h=app.children[tab].querySelector("#"+id);h.value=v;syncDates();h.dispatchEvent(new Event("change",{bubbles:true}))},clear);
+}
 function control(f,v){
  const[k,e,h,t]=f,label=L(e,h),id="f_"+k;
  if(t=="days")return `<label class="f">${label}</label><div class="chips" style="margin:0 0 8px">${DAYS.map((d,i)=>`<label><input type="checkbox" name="days" value="${i}" ${(v||[]).includes(i)?"checked":""}>${L(...d)}</label>`).join("")}</div>`;
@@ -314,11 +695,15 @@ function control(f,v){
  const type={date:"date",time:"time",tel:"tel"}[t]||"text";
  if(t=="money")v=v?v/100:"";
  if(t=="date"&&v===undefined&&k=="date"&&fm.type!="ALARM")v=today();
+ if(t=="date")return `<label class="f">${label}</label><input type="hidden" id="${id}" value="${esc(v)}"><button type="button" class="datebtn" data-date="${id}" onclick="formDate('${id}',${!f[4]})">${ico("routine")}<b>${dateText(v)}</b>▼</button>`;
  return `<label class="f">${label}</label><input id="${id}" type="${type}" ${t=="money"?'inputmode="decimal"':""} maxlength="120" value="${esc(v)}">`;
 }
+const isStudentFee=f=>f.type=="FEE"&&byId(f.parent)?.type=="STUDENT";
+const feeLocked=(f,x)=>f.type=="STUDENT"&&f.id&&x[0]=="amt";
 function formHtml(){
- const o=byId(fm.id)||{},d=F[fm.type];
- return `<div class="card"><h3>${fm.id?L("Edit","बदलें"):L("Add","जोड़ें")}: ${L(d[0],d[1])}</h3>${d[2].map(f=>control(f,o[f[0]])).join("")}<p id="err" style="color:#e5484d"></p>${btn("check",L("Save","सेव करें"),"submitForm(this)","p")}${btn("close",L("Cancel","रद्द करें"),"fm=null;render()")}</div>`;
+ const o=byId(fm.id)||fm.preset||{},d=F[fm.type];
+ const extra=(isStudentFee(fm)?monthField(o.month):"");
+ return `<div class="card"><h3>${fm.id?L("Edit","बदलें"):L("Add","जोड़ें")}: ${L(d[0],d[1])}</h3>${d[2].filter(f=>!feeLocked(fm,f)).map(f=>control(f,o[f[0]])).join("")}${extra}<p id="err" style="color:#e5484d"></p>${btn("check",L("Save","सेव करें"),"submitForm(this)","p")}${btn("close",L("Cancel","रद्द करें"),"fm=null;render()")}</div>`;
 }
 const shrink=file=>new Promise((ok,no)=>{const i=new Image(),u=URL.createObjectURL(file);i.onload=()=>{const k=Math.min(1,800/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",.7))};i.onerror=no;i.src=u});
 async function submitForm(button){
@@ -326,6 +711,7 @@ async function submitForm(button){
  const cur=fm,o=byId(cur.id),e={...(o||{}),id:cur.id||0,type:cur.type,parent:cur.parent||0},box=app.children[tab];
  const fail=m=>{box.querySelector("#err").textContent=m;button.disabled=false};
  for(const f of F[cur.type][2]){
+  if(feeLocked(cur,f))continue;
   const[k,en,hi,t,req]=f,el=box.querySelector("#f_"+k),label=L(en,hi);
   if(t=="days"){e.days=[...box.querySelectorAll('[name=days]:checked')].map(x=>+x.value);if(req&&!e.days.length)return fail(label+": "+L("choose at least one","कम से कम एक चुनें"));continue}
   if(t=="check"){e[k]=el.checked;continue}
@@ -337,6 +723,11 @@ async function submitForm(button){
  }
  if(cur!==fm)return;
  const p=byId(e.parent);
+ if(isStudentFee(cur)){
+  const m=box.querySelector("#f_month").value,r=ledger(p,cur.id).get(m);
+  if(m){if(!r)return fail(L("Choose a month","महीना चुनें"));if(e.amt>r.left)return fail(L("More than this month's due: ","इस महीने के बाकी से ज़्यादा है: ")+rs(r.left));e.month=m}
+  else if(o?.month)return fail(L("Choose a month","महीना चुनें"));
+ }
  if(e.type=="REPAY"&&e.amt>p.amt-paid(p.id)+(o?.amt||0))return fail(L("More than the remaining amount","बाकी रकम से ज़्यादा है"));
  if(loan(e.type)&&o&&e.amt<paid(o.id))return fail(L("Less than already repaid","चुकाई गई रकम से कम है"));
  if(e.type=="ROUTINE"&&e.end<=e.time&&e.act!="Sleeping")return fail(L("End time must be after start time","खत्म होने का समय शुरू के बाद रखें"));
@@ -346,16 +737,18 @@ async function submitForm(button){
  data=o?data.map(x=>x.id==e.id?e:x):[...data,e];
  if(!save()){data=before;return fail(L("Could not save","सेव नहीं हो पाया"))}
  fm=null;render();
+ if(feeScroll!==null){app.children[tab].scrollTop=feeScroll;feeScroll=null}
 }
-function openForm(type,parent=0,id=0){
+function openForm(type,parent=0,id=0,preset=null){
+ feeScroll=type=="FEE"?app.children[tab].scrollTop:null;
  const where={FAMILY:1,EXPENSE:1,BORROW:1,LEND:1,ROUTINE:3,ALARM:3,STUDENT:2,COACHING:2}[type];
  if(tab==0&&where){tab=where;seg[where]=type=="STUDENT"?"tuition":type=="COACHING"?"coaching":type;app.scrollTo({left:tab*app.clientWidth,behavior:"instant"})}
- fm={type,parent,id};render();app.children[tab].scrollTop=0;formStart();
+ fm={type,parent,id,preset};render();app.children[tab].scrollTop=0;formStart();
 }
 function del(b,id){
  if(!b.dataset.ok){b.dataset.ok=1;b.textContent=L("Tap again to delete","हटाने के लिए दोबारा दबाएँ");return}
  const gone=new Set([id]);let more=true;while(more){more=false;data.forEach(e=>{if(gone.has(e.parent)&&!gone.has(e.id)){gone.add(e.id);more=true}})}
- data=data.filter(e=>!gone.has(e.id));save();render();
+ data=data.filter(e=>!gone.has(e.id));save();if(gone.has(openStu)||gone.has(openSub))closeStudent();else render();
 }
 function toggle(id,k){const e=byId(id);e[k]=k=="on"?e.on===false:!e[k];save();render()}
 function tick(id){const e=byId(id),d=today();e.log=(e.log||[]).includes(d)?e.log.filter(x=>x!=d):[...(e.log||[]),d];save();render()}
@@ -364,7 +757,7 @@ function startStudy(pomo){audio();cfg.start=Date.now();cfg.pomo=pomo;saveCfg();r
 function stopStudy(){if(!cfg.start)return;let secs=Math.round((Date.now()-cfg.start)/1000);if(cfg.pomo)secs=Math.min(secs,cfg.pomo);if(secs>0){data.push({id:nid++,type:"SESSION",date:iso(new Date(cfg.start)),secs,parent:0});save()}cfg.start=0;cfg.pomo=0;saveCfg();render()}
 function clock(){
  const el=document.getElementById("clock");let s=cfg.start?Math.floor((Date.now()-cfg.start)/1000):0;
- if(cfg.start&&cfg.pomo){if(s>=cfg.pomo){stopStudy();ring({name:L("Pomodoro done. Take a 5 minute break.","पोमोडोरो पूरा। 5 मिनट आराम करें।"),sound:"Chime",vib:true});return}s=cfg.pomo-s}
+ if(cfg.start&&cfg.pomo){if(s>=cfg.pomo){stopStudy();ring({name:L("Study time complete. Take a short break.","पढ़ाई का समय पूरा। थोड़ा आराम करें।"),sound:"Chime",vib:true});return}s=cfg.pomo-s}
  if(el)el.textContent=[s/3600,s%3600/60,s%60].map(x=>String(Math.floor(x)).padStart(2,"0")).join(":");
 }
 let ac=null,beeper=0,ringing=null;
@@ -374,7 +767,7 @@ const beep=f=>{if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.f
 function alarmBox(msg){const r=document.getElementById("ring");r.style.display="flex";r.innerHTML=`<h2>${esc(msg)}</h2>${btn("check","OK","hush()","p")}`}
 function ring(a){
  ringing=a;const r=document.getElementById("ring");r.style.display="flex";
- r.innerHTML=`<h2>🔔 ${esc(a.name)}</h2>${btn("check",L("Stop","बंद करें"),"hush()","p")}${a.snooze?btn("routine",L("Snooze","स्नूज़")+" "+a.snooze,"snooze()"):""}`;
+ r.innerHTML=`<h2>🔔 ${esc(a.name)}</h2>${btn("check",L("Stop","बंद करें"),"hush()","p")}"hush()","p")}<button onclick="clearInterval(beeper);if(navigator.vibrate)navigator.vibrate(0);this.textContent='🔇 Muted'">🔇 ${L("Mute","आवाज़ बंद")}</button>${a.snooze?btn("routine",L("Snooze","स्नूज़")+" "+a.snooze,"snooze()"):""}`;
  const go_=()=>{if(a.sound!="Silent")beep(a.sound=="Chime"?660:990);if(a.vib&&navigator.vibrate)navigator.vibrate(400)};
  clearInterval(beeper);go_();beeper=setInterval(go_,1000);
 }
@@ -399,27 +792,37 @@ function restore(b){
  if(!b.dataset.ok){b.dataset.ok=1;b.textContent=L("This replaces all data. Tap again.","सारा डेटा बदल जाएगा। दोबारा दबाएँ।");return}
  data=list.map(clean);nid=Math.max(0,...data.map(e=>e.id))+1;save();note=L("Backup restored.","बैकअप वापस आ गया।");render();
 }
-const clean=e=>({...e,parent:e.parent||0,date:typeof e.date=="string"?e.date:today(),time:String(e.time||""),days:Array.isArray(e.days)?e.days.filter(x=>x>=0&&x<7):[],amt:Number(e.amt)||0,secs:Number(e.secs)||0,snooze:Number(e.snooze)||0});
+const clean=e=>({...e,parent:e.parent||0,date:typeof e.date=="string"?e.date:today(),time:String(e.time||""),days:Array.isArray(e.days)?e.days.filter(x=>x>=0&&x<7):[],amt:Number(e.amt)||0,secs:Number(e.secs)||0,snooze:Number(e.snooze)||0,month:isM(e.month)?e.month:undefined,rates:Array.isArray(e.rates)?e.rates.filter(r=>r&&isM(r.until)).map(r=>({until:r.until,amt:Number(r.amt)||0})):undefined});
 function wipe(b){if(!b.dataset.ok){b.dataset.ok=1;b.textContent=L("Deletes everything. Tap again.","सब कुछ हट जाएगा। दोबारा दबाएँ।");return}data=[];cfg={name:"",cur:"₹",target:2,start:0,pomo:0,fired:{}};save();saveCfg();render()}
 function demo(){const d=today(),m=(type,amt,x)=>({id:nid++,type,amt:amt*100,date:d,parent:0,note:"Demo",name:"",...x});
  data=[m("FAMILY",10000),m("EXPENSE",3500,{cat:"Room rent",src:"UPI"}),m("EXPENSE",1200,{cat:"Food",src:"Cash"}),m("BORROW",500,{name:"Dost A"}),m("LEND",300,{name:"Dost B"})].map(clean);save();render()}
 function switchLang(){lang=lang=='hi'?'en':'hi';store('ssLang',lang);render()}
 function chrome_(){
  document.documentElement.dataset.theme=theme;document.documentElement.lang=lang;
- top_.innerHTML=`<button onclick="undo()" aria-label="${L("Undo","वापस लें")}" >${ico("undo")}${L("Undo","वापस")}</button><button style="margin-right:auto!important" onclick="redo()" aria-label="${L("Redo","फिर करें")}" >${ico("redo")}${L("Redo","दोबारा")}</button>`+btn("globe",lang=="hi"?"English":"हिन्दी","switchLang()")+btn(theme=="dark"?"sun":"moon",theme=="dark"?L("Day","दिन"):L("Dark","रात"),"theme=theme=='dark'?'light':'dark';store('ssTheme',theme);render()");
+ top_.innerHTML=`<button class="bk" style="margin-right:auto!important" onclick="goBack()" aria-label="${L("Back","पीछे")}"><span>‹</span>${L("Back","पीछे")}</button>`+btn("globe",lang=="hi"?"English":"हिन्दी","switchLang()")+btn(theme=="dark"?"sun":"moon",theme=="dark"?L("Day","दिन"):L("Dark","रात"),"theme=theme=='dark'?'light':'dark';store('ssTheme',theme);render()");
  nav.querySelectorAll("button span").forEach((x,i)=>x.textContent=L(TABS[i][1],TABS[i][2]));
 }
 data=data.map(clean);snap=state();
 try{const h=JSON.parse(store("ssHist"));if(Array.isArray(h))[past,future]=h}catch(e){}
 const W=()=>app.clientWidth;
+const trail=[];let seen=0,seenT=0,backing=false;
+function slideIn(){const x=app.children[tab];if(still()||!x.animate)return;x.animate([{opacity:.2,transform:"translateX(-36px)"},{opacity:1,transform:"none"}],{duration:380,easing:"cubic-bezier(.2,.8,.2,1)"})}
+function goBack(){
+ if(document.getElementById("sheet")?.classList.contains("open"))return closeSheet();
+ if(fm){fm=null;render();return slideIn()}
+ if(tab==2&&(openStu!==null||openSub!==null)){closeStudent();return slideIn()}
+ if(!trail.length&&tab==0)return toast(L("You are on Home","आप होम पर हैं"));
+ backing=true;tab=trail.length?trail.pop():0;slideTo(tab);slideIn();
+}
 function render(){
  chrome_();
  [...app.children].forEach((x,i)=>{const y=x.scrollTop;x.innerHTML=fm&&i==tab?formHtml():PAGES[i]();x.scrollTop=y});
- clock();
+ anim="";clock();
  app.style.overflowX=fm?"hidden":"auto";
  paint();
 }
 function paint(){
+ clearTimeout(seenT);seenT=setTimeout(()=>{if(tab!==seen){if(!backing)trail.push(seen);seen=tab}backing=false},250);
  const pos=W()?app.scrollLeft/W():tab,f=still()?0:Math.sin(Math.PI*(pos-Math.floor(pos)));
  pill.style.transform=`translateX(${pos*100}%) scale(${1+f*.3},${1-f*.12})`;
  pill.style.filter=f>.05?`blur(${f*1.5}px)`:"none";
@@ -433,6 +836,7 @@ app.addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;
 const slideTo=i=>app.scrollTo({left:i*W(),behavior:still()?"auto":"smooth"});
 function go(i){
  if(fm){fm=null;render()}
+ if(i==2&&tab==2&&(openStu!==null||openSub!==null))closeStudent();
  tab=i;slideTo(i);
 }
 // dragging the bar moves the pages with the finger
@@ -453,7 +857,70 @@ addEventListener("pointerup",end);addEventListener("pointercancel",end);
 addEventListener("click",e=>{if(eat&&e.detail){eat=false;e.preventDefault();e.stopPropagation()}},true);
 addEventListener("resize",()=>{app.scrollTo({left:tab*W(),behavior:"instant"});paint()});
 render();app.scrollLeft=0;
-setInterval(clock,1000);setInterval(check,5000);
+setInterval(clock,1000);setInterval(focusTick,500);if(cfg.focus)showFocus();setInterval(check,5000);
+
+// ---------- find my room ----------
+const ADMIN_WHATSAPP=""; // 91XXXXXXXXXX
+const STATES="Andhra Pradesh,Arunachal Pradesh,Assam,Bihar,Chhattisgarh,Goa,Gujarat,Haryana,Himachal Pradesh,Jharkhand,Karnataka,Kerala,Madhya Pradesh,Maharashtra,Manipur,Meghalaya,Mizoram,Nagaland,Odisha,Punjab,Rajasthan,Sikkim,Tamil Nadu,Telangana,Tripura,Uttar Pradesh,Uttarakhand,West Bengal,Andaman and Nicobar Islands,Chandigarh,Dadra and Nagar Haveli and Daman and Diu,Delhi,Jammu and Kashmir,Ladakh,Lakshadweep,Puducherry".split(",");
+let DB={rooms:[],access:[]},rs_="",rd_="",rPaid={},rmsg="";
+const me=()=>store("ssRoom")||"";
+const norm=v=>{v=v.trim().toLowerCase();return v.includes("@")?v:v.replace(/\D/g,"").slice(-10)};
+async function openRooms(){
+ let el=document.getElementById("rooms");
+ if(!el){el=document.createElement("div");el.id="rooms";document.body.appendChild(el)}
+ drawRooms();
+ try{const r=await fetch("rooms.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;DB=await r.json();rmsg=""}
+ catch(e){rmsg=L("Room list could not load. Check internet and open again.","रूम की सूची नहीं खुली। इंटरनेट जाँचकर दोबारा खोलें।")}
+ drawRooms();
+}
+function fadeOut(el){if(!el)return;el.removeAttribute("id");el.style.pointerEvents="none";if(still()||!el.animate)return el.remove();el.animate([{opacity:1},{opacity:0,transform:"translateY(28px)"}],{duration:260,easing:"ease-in",fill:"forwards"}).onfinish=()=>el.remove()}
+function closeRooms(){fadeOut(document.getElementById("rooms"));rPaid={}}
+function joinRoom(){
+ const v=norm(document.getElementById("rid").value);
+ if(!/^(\d{10}|\S+@\S+\.\S+)$/.test(v))return toast(L("Enter a 10 digit number or Gmail","10 अंक का नंबर या Gmail लिखें"));
+ store("ssRoom",v);drawRooms();
+}
+function askPin(){
+ const t="Find my room: premium PIN request. ID: "+me();
+ if(ADMIN_WHATSAPP)open("https://wa.me/"+ADMIN_WHATSAPP+"?text="+encodeURIComponent(t));
+ else if(navigator.share)navigator.share({text:t}).catch(()=>{});
+ else alarmBox(t);
+}
+const un=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+async function unlock(){
+ const pin=document.getElementById("rpin").value.trim().toUpperCase(),enc=new TextEncoder();
+ const base=await crypto.subtle.importKey("raw",enc.encode(me()+"|"+pin),"PBKDF2",false,["deriveKey"]);
+ for(const a of DB.access){try{
+  const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:un(a.s),iterations:150000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  rPaid=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:un(a.i)},key,un(a.d))));
+  drawRooms();return toast(L("Premium unlocked","प्रीमियम खुल गया"));
+ }catch(e){}}
+ toast(L("Wrong PIN for this number or Gmail","इस नंबर या Gmail के लिए PIN गलत है"));
+}
+const DIST={"Andhra Pradesh":["Alluri Sitharama Raju","Anakapalli","Anantapur","Annamayya","Bapatla","Chittoor","Dr. B.R. Ambedkar Konaseema","East Godavari","Eluru","Guntur","Kakinada","Krishna","Kurnool","Markapuram","Nandyal","NTR","Palnadu","Parvathipuram Manyam","Polavaram","Prakasam","Sri Potti Sriramulu Nellore","Sri Sathya Sai","Srikakulam","Tirupati","Visakhapatnam","Vizianagaram","West Godavari","YSR Kadapa"],"Arunachal Pradesh":["Anjaw","Bichom","Changlang","Dibang Valley","East Kameng","East Siang","Kamle","Keyi Panyor","Kra Daadi","Kurung Kumey","Lepa Rada","Lohit","Longding","Lower Dibang Valley","Lower Siang","Lower Subansiri","Namsai","Pakke-Kessang","Papum Pare","Shi Yomi","Siang","Tawang","Tirap","Upper Siang","Upper Subansiri","West Kameng","West Siang","Itanagar Capital Complex"],"Assam":["Bajali","Baksa","Barpeta","Biswanath","Bongaigaon","Cachar","Charaideo","Chirang","Darrang","Dhemaji","Dhubri","Dibrugarh","Dima Hasao","Goalpara","Golaghat","Hailakandi","Hojai","Jorhat","Kamrup","Kamrup Metropolitan","Karbi Anglong","Kokrajhar","Lakhimpur","Majuli","Morigaon","Nagaon","Nalbari","Sivasagar","Sonitpur","South Salmara-Mankachar","Sribhumi","Tamulpur","Tinsukia","Udalguri","West Karbi Anglong"],"Bihar":["Araria","Arwal","Aurangabad","Banka","Begusarai","Bhagalpur","Bhojpur","Buxar","Darbhanga","East Champaran","Gaya","Gopalganj","Jamui","Jehanabad","Kaimur","Katihar","Khagaria","Kishanganj","Lakhisarai","Madhepura","Madhubani","Munger","Muzaffarpur","Nalanda","Nawada","Patna","Purnia","Rohtas","Saharsa","Samastipur","Saran","Sheikhpura","Sheohar","Sitamarhi","Siwan","Supaul","Vaishali","West Champaran"],"Chhattisgarh":["Balod","Baloda Bazar","Balrampur","Bastar","Bemetara","Bijapur","Bilaspur","Dantewada","Dhamtari","Durg","Gariaband","Gaurela-Pendra-Marwahi","Janjgir-Champa","Jashpur","Kabirdham","Kanker","Khairagarh-Chhuikhadan-Gandai","Kondagaon","Korba","Koriya","Mahasamund","Manendragarh-Chirmiri-Bharatpur","Mohla-Manpur-Ambagarh Chowki","Mungeli","Narayanpur","Raigarh","Raipur","Rajnandgaon","Sakti","Sarangarh-Bilaigarh","Sukma","Surajpur","Surguja"],"Goa":["North Goa","South Goa","Kushavati"],"Gujarat":["Ahmedabad","Amreli","Anand","Aravalli","Banaskantha","Bharuch","Bhavnagar","Botad","Chhota Udaipur","Dahod","Dang","Devbhumi Dwarka","Gandhinagar","Gir Somnath","Jamnagar","Junagadh","Kheda","Kutch","Mahisagar","Mehsana","Morbi","Narmada","Navsari","Panchmahal","Patan","Porbandar","Rajkot","Sabarkantha","Surat","Surendranagar","Tapi","Vadodara","Valsad","Vav-Tharad"],"Haryana":["Ambala","Bhiwani","Charkhi Dadri","Faridabad","Fatehabad","Gurugram","Hansi","Hisar","Jhajjar","Jind","Kaithal","Karnal","Kurukshetra","Mahendragarh","Nuh","Palwal","Panchkula","Panipat","Rewari","Rohtak","Sirsa","Sonipat","Yamunanagar"],"Himachal Pradesh":["Bilaspur","Chamba","Hamirpur","Kangra","Kinnaur","Kullu","Lahaul and Spiti","Mandi","Shimla","Sirmaur","Solan","Una"],"Jharkhand":["Bokaro","Chatra","Deoghar","Dhanbad","Dumka","East Singhbhum","Garhwa","Giridih","Godda","Gumla","Hazaribagh","Jamtara","Khunti","Koderma","Latehar","Lohardaga","Pakur","Palamu","Ramgarh","Ranchi","Sahibganj","Seraikela Kharsawan","Simdega","West Singhbhum"],"Karnataka":["Bagalkot","Ballari","Belagavi","Bengaluru Rural","Bengaluru South","Bengaluru Urban","Bidar","Chamarajanagar","Chikkaballapur","Chikkamagaluru","Chitradurga","Dakshina Kannada","Davanagere","Dharwad","Gadag","Hassan","Haveri","Kalaburagi","Kodagu","Kolar","Koppal","Mandya","Mysuru","Raichur","Shivamogga","Tumakuru","Udupi","Uttara Kannada","Vijayanagara","Vijayapura","Yadgir"],"Kerala":["Alappuzha","Ernakulam","Idukki","Kannur","Kasaragod","Kollam","Kottayam","Kozhikode","Malappuram","Palakkad","Pathanamthitta","Thiruvananthapuram","Thrissur","Wayanad"],"Madhya Pradesh":["Agar Malwa","Alirajpur","Anuppur","Ashoknagar","Balaghat","Barwani","Betul","Bhind","Bhopal","Burhanpur","Chhatarpur","Chhindwara","Damoh","Datia","Dewas","Dhar","Dindori","Guna","Gwalior","Harda","Indore","Jabalpur","Jhabua","Katni","Khandwa","Khargone","Maihar","Mandla","Mandsaur","Mauganj","Morena","Narmadapuram","Narsinghpur","Neemuch","Niwari","Pandhurna","Panna","Raisen","Rajgarh","Ratlam","Rewa","Sagar","Satna","Sehore","Seoni","Shahdol","Shajapur","Sheopur","Shivpuri","Sidhi","Singrauli","Tikamgarh","Ujjain","Umaria","Vidisha"],"Maharashtra":["Ahilyanagar","Akola","Amravati","Beed","Bhandara","Buldhana","Chandrapur","Chhatrapati Sambhajinagar","Dharashiv","Dhule","Gadchiroli","Gondia","Hingoli","Jalgaon","Jalna","Kolhapur","Latur","Mumbai City","Mumbai Suburban","Nagpur","Nanded","Nandurbar","Nashik","Palghar","Parbhani","Pune","Raigad","Ratnagiri","Sangli","Satara","Sindhudurg","Solapur","Thane","Wardha","Washim","Yavatmal"],"Manipur":["Bishnupur","Chandel","Churachandpur","Imphal East","Imphal West","Jiribam","Kakching","Kamjong","Kangpokpi","Noney","Pherzawl","Senapati","Tamenglong","Tengnoupal","Thoubal","Ukhrul"],"Meghalaya":["East Garo Hills","East Jaintia Hills","East Khasi Hills","Eastern West Khasi Hills","North Garo Hills","Ri Bhoi","South Garo Hills","South West Garo Hills","South West Khasi Hills","West Garo Hills","West Jaintia Hills","West Khasi Hills"],"Mizoram":["Aizawl","Champhai","Hnahthial","Khawzawl","Kolasib","Lawngtlai","Lunglei","Mamit","Saitual","Serchhip","Siaha"],"Nagaland":["Chumoukedima","Dimapur","Kiphire","Kohima","Longleng","Meluri","Mokokchung","Mon","Niuland","Noklak","Peren","Phek","Shamator","Tseminyu","Tuensang","Wokha","Zunheboto"],"Odisha":["Angul","Balangir","Balasore","Bargarh","Bhadrak","Boudh","Cuttack","Deogarh","Dhenkanal","Gajapati","Ganjam","Jagatsinghpur","Jajpur","Jharsuguda","Kalahandi","Kandhamal","Kendrapara","Keonjhar","Khordha","Koraput","Malkangiri","Mayurbhanj","Nabarangpur","Nayagarh","Nuapada","Puri","Rayagada","Sambalpur","Subarnapur","Sundargarh"],"Punjab":["Amritsar","Barnala","Bathinda","Faridkot","Fatehgarh Sahib","Fazilka","Ferozepur","Gurdaspur","Hoshiarpur","Jalandhar","Kapurthala","Ludhiana","Malerkotla","Mansa","Moga","Pathankot","Patiala","Rupnagar","Sahibzada Ajit Singh Nagar (Mohali)","Sangrur","Shaheed Bhagat Singh Nagar","Sri Muktsar Sahib","Tarn Taran"],"Rajasthan":["Ajmer","Alwar","Balotra","Banswara","Baran","Barmer","Beawar","Bharatpur","Bhilwara","Bikaner","Bundi","Chittorgarh","Churu","Dausa","Deeg","Dholpur","Didwana-Kuchaman","Dungarpur","Hanumangarh","Jaipur","Jaisalmer","Jalore","Jhalawar","Jhunjhunu","Jodhpur","Karauli","Khairthal-Tijara","Kota","Kotputli-Behror","Nagaur","Pali","Phalodi","Pratapgarh","Rajsamand","Salumbar","Sawai Madhopur","Sikar","Sirohi","Sri Ganganagar","Tonk","Udaipur"],"Sikkim":["Gangtok","Gyalshing","Mangan","Namchi","Pakyong","Soreng"],"Tamil Nadu":["Ariyalur","Chengalpattu","Chennai","Coimbatore","Cuddalore","Dharmapuri","Dindigul","Erode","Kallakurichi","Kanchipuram","Kanniyakumari","Karur","Krishnagiri","Madurai","Mayiladuthurai","Nagapattinam","Namakkal","Nilgiris","Perambalur","Pudukkottai","Ramanathapuram","Ranipet","Salem","Sivaganga","Tenkasi","Thanjavur","Theni","Thoothukudi","Tiruchirappalli","Tirunelveli","Tirupathur","Tiruppur","Tiruvallur","Tiruvannamalai","Tiruvarur","Vellore","Viluppuram","Virudhunagar"],"Telangana":["Adilabad","Bhadradri Kothagudem","Hanumakonda","Hyderabad","Jagtial","Jangaon","Jayashankar Bhupalpally","Jogulamba Gadwal","Kamareddy","Karimnagar","Khammam","Kumuram Bheem Asifabad","Mahabubabad","Mahabubnagar","Mancherial","Medak","Medchal-Malkajgiri","Mulugu","Nagarkurnool","Nalgonda","Narayanpet","Nirmal","Nizamabad","Peddapalli","Rajanna Sircilla","Rangareddy","Sangareddy","Siddipet","Suryapet","Vikarabad","Wanaparthy","Warangal","Yadadri Bhuvanagiri"],"Tripura":["Dhalai","Gomati","Khowai","North Tripura","Sepahijala","South Tripura","Unakoti","West Tripura"],"Uttar Pradesh":["Agra","Aligarh","Ambedkar Nagar","Amethi","Amroha","Auraiya","Ayodhya","Azamgarh","Baghpat","Bahraich","Ballia","Balrampur","Banda","Barabanki","Bareilly","Basti","Bhadohi","Bijnor","Budaun","Bulandshahr","Chandauli","Chitrakoot","Deoria","Etah","Etawah","Farrukhabad","Fatehpur","Firozabad","Gautam Buddha Nagar","Ghaziabad","Ghazipur","Gonda","Gorakhpur","Hamirpur","Hapur","Hardoi","Hathras","Jalaun","Jaunpur","Jhansi","Kannauj","Kanpur Dehat","Kanpur Nagar","Kasganj","Kaushambi","Kheri","Kushinagar","Lalitpur","Lucknow","Maharajganj","Mahoba","Mainpuri","Mathura","Mau","Meerut","Mirzapur","Moradabad","Muzaffarnagar","Pilibhit","Pratapgarh","Prayagraj","Raebareli","Rampur","Saharanpur","Sambhal","Sant Kabir Nagar","Shahjahanpur","Shamli","Shravasti","Siddharthnagar","Sitapur","Sonbhadra","Sultanpur","Unnao","Varanasi"],"Uttarakhand":["Almora","Bageshwar","Chamoli","Champawat","Dehradun","Haridwar","Nainital","Pauri Garhwal","Pithoragarh","Rudraprayag","Tehri Garhwal","Udham Singh Nagar","Uttarkashi"],"West Bengal":["Alipurduar","Bankura","Birbhum","Cooch Behar","Dakshin Dinajpur","Darjeeling","Hooghly","Howrah","Jalpaiguri","Jhargram","Kalimpong","Kolkata","Malda","Murshidabad","Nadia","North 24 Parganas","Paschim Bardhaman","Paschim Medinipur","Purba Bardhaman","Purba Medinipur","Purulia","South 24 Parganas","Uttar Dinajpur"],"Andaman and Nicobar Islands":["Nicobar","North and Middle Andaman","South Andaman"],"Chandigarh":["Chandigarh"],"Dadra and Nagar Haveli and Daman and Diu":["Dadra and Nagar Haveli","Daman","Diu"],"Delhi":["Central Delhi","Central North Delhi","East Delhi","New Delhi","North Delhi","North East Delhi","North West Delhi","Old Delhi","Outer North Delhi","South Delhi","South East Delhi","South West Delhi","West Delhi"],"Jammu and Kashmir":["Anantnag","Bandipora","Baramulla","Budgam","Doda","Ganderbal","Jammu","Kathua","Kishtwar","Kulgam","Kupwara","Poonch","Pulwama","Rajouri","Ramban","Reasi","Samba","Shopian","Srinagar","Udhampur"],"Ladakh":["Changthang","Drass","Kargil","Leh","Nubra","Sham","Zanskar"],"Lakshadweep":["Lakshadweep"],"Puducherry":["Karaikal","Mahe","Puducherry","Yanam"]};
+function pick(title,items,cur,done){
+ const w=document.createElement("div");w.className="pk";
+ w.innerHTML='<div><i></i><h3></h3><input placeholder="Search / खोजें" aria-label="Search"><ul></ul></div>';
+ w.querySelector("h3").textContent=title;document.body.appendChild(w);
+ const q=w.querySelector("input"),u=w.querySelector("ul"),show=()=>{u.textContent="";
+  items.filter(x=>(x[1]+" "+x[2]).toLowerCase().includes(q.value.trim().toLowerCase())).forEach(x=>{const li=document.createElement("li"),b=document.createElement("button"),s=document.createElement("small");
+   b.textContent=x[1];s.textContent=x[2];b.appendChild(s);if(x[0]===cur)b.className="on";b.onclick=()=>{w.remove();done(x[0])};li.appendChild(b);u.appendChild(li)});
+  if(!u.firstChild)u.textContent="No match / नहीं मिला"};
+ q.oninput=show;w.onclick=e=>{if(e.target===w)w.remove()};show();
+}
+const vac=(st,d)=>DB.rooms.filter(r=>(!st||r.state==st)&&(!d||r.district==d)).length+" "+L("vacant rooms","खाली रूम");
+function pickState(){pick(L("Choose state","राज्य चुनें"),[["",L("All states","सभी राज्य"),vac()],...STATES.map(x=>[x,x,vac(x)])],rs_,v=>{rs_=v;rd_="";drawRooms()})}
+function pickDist(){const all=(rs_?[rs_]:STATES).flatMap(st=>(DIST[st]||[]).map(d=>[st+"|"+d,d,st+", "+vac(st,d)]));
+ pick(L("Choose district","जिला चुनें"),[["",L("All districts","सभी जिले"),vac(rs_)],...all],rd_?rs_+"|"+rd_:"",v=>{if(v)[rs_,rd_]=v.split("|");else rd_="";drawRooms()})}
+function drawRooms(){
+ const el=document.getElementById("rooms");if(!el)return;
+ const list=DB.rooms.filter(r=>(!rs_||r.state==rs_)&&(!rd_||r.district==rd_));
+ el.innerHTML=`<div><button onclick="closeRooms()" style="width:auto">‹ ${L("Home","होम")}</button><h2>🏠 ${L("Find my room","अपना रूम खोजें")}</h2>`+(!me()?
+ `<div class="rm"><p>${L("Register with your phone number or Gmail.","फ़ोन नंबर या Gmail से रजिस्टर करें।")}</p><input id="rid" placeholder="${L("Phone or Gmail","फ़ोन या Gmail")}"><button class="gold" onclick="joinRoom()">${L("Register","रजिस्टर करें")}</button></div>`:
+ `<button class="sel2" onclick="pickState()"><small>${L("State","राज्य")}</small>${esc(rs_||L("All states","सभी राज्य"))} ▾</button><button class="sel2" onclick="pickDist()"><small>${L("District","जिला")}</small>${esc(rd_||L("All districts","सभी जिले"))} ▾</button><p>${rmsg||list.length+" "+L("vacant rooms","खाली रूम")}</p>`+
+ (list.map(r=>{const p=rPaid[r.id];return `<div class="rm"><b>📍 ${esc(r.location)}</b><div>${esc(r.district)}, ${esc(r.state)}</div><div>${r.rent?"₹"+esc(r.rent)+" / "+L("month","महीना"):""} ${esc(r.info||"")}</div>${p?`<p>👤 ${esc(p.owner)}<br><a href="tel:${esc(p.phone)}">📞 ${esc(p.phone)}</a></p>`:`<p>🔒 ${L("Owner and mobile number are premium","मालिक और मोबाइल नंबर प्रीमियम में")}</p>`}</div>`}).join("")||`<div class="rm">${L("No vacant room here yet. Try another district.","यहाँ अभी कोई रूम नहीं है। दूसरा जिला चुनें।")}</div>`)+
+ `<div class="rm"><b>⭐ ${L("Premium","प्रीमियम")}</b><p>${esc(me())}</p><input id="rpin" placeholder="${L("PIN from admin","एडमिन से मिला PIN")}" autocapitalize="characters"><button class="gold" onclick="unlock()">${L("Unlock numbers","नंबर देखें")}</button><button onclick="askPin()">${L("Ask admin for PIN","एडमिन से PIN माँगें")}</button><button onclick="store('ssRoom','');rPaid={};drawRooms()">${L("Change number or Gmail","नंबर या Gmail बदलें")}</button></div>`)+`</div>`;
+}
 let prompt_=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();prompt_=e});
 function installApp(){
