@@ -1,0 +1,24 @@
+{
+ "id": "./admin.html",
+ "name": "StudySaath Room Admin",
+ "short_name": "Room Admin",
+ "start_url": "./admin.html",
+ "scope": "./admin.html",
+ "display": "standalone",
+ "background_color": "#0B1F3A",
+ "theme_color": "#0B1F3A",
+ "icons": [
+  {
+   "src": "admin-icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "admin-icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
