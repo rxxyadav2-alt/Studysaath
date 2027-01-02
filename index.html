@@ -112,8 +112,16 @@ details[open]>:not(summary){animation:fadeUp .3s ease both}
 img.r{max-width:100%;border-radius:12px;margin-top:8px}
 #ring{position:fixed;inset:0;z-index:9;background:#0b1f3af2;color:#fff;display:none;flex-direction:column;justify-content:center;padding:30px;text-align:center}
 #top{padding-top:calc(12px + env(safe-area-inset-top))!important}
+
+.sayrow{display:flex;align-items:center;gap:8px}.sayrow>.sayme{flex:1;min-width:0}
+button.spk{flex:none;width:46px!important;height:46px;min-width:46px;margin:0!important;padding:0!important;border-radius:50%!important;display:flex!important;align-items:center;justify-content:center;border:1px solid #fff9!important;background:radial-gradient(circle at 30% 25%,#fff3c4,#f5b301 55%,#b45309)!important;color:#2b1d00!important;box-shadow:0 6px 16px -6px #f59e0b!important;cursor:pointer}
+button.spk svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+button.spk.on{outline:3px solid #22C58B}
+@media (prefers-reduced-motion:no-preference){button.spk.on{animation:spk 1s ease-in-out infinite}}
+@keyframes spk{50%{box-shadow:0 0 0 8px #f5b30140}}
+.sayrow.acc{margin:0 0 12px}.sayrow.acc>.sayme,.sayrow.acc>.sayme>button{margin:0!important}
 </style><style>
-.hero .frb{position:absolute;top:12px;right:12px;width:auto;margin:0;padding:8px 16px;border:0;border-radius:30px;font-weight:700;background:linear-gradient(120deg,#ffe29a,#f5b301);color:#2b1d00}
+.hero .frb{display:flex;position:absolute;top:12px;right:12px;width:auto;margin:0;padding:8px 16px;border:0;border-radius:30px;font-weight:700;background:linear-gradient(120deg,#ffe29a,#f5b301);color:#2b1d00}
 #rooms{position:fixed;inset:0;z-index:7;overflow-y:auto;background:var(--bg);color:var(--text);padding:calc(14px + env(safe-area-inset-top)) 16px 40px}
 .pk{position:fixed;inset:0;z-index:20;background:#050b18b3;display:flex;align-items:flex-end;justify-content:center}
 .pk>div{width:100%;max-width:460px;height:80%;display:flex;flex-direction:column;background:linear-gradient(170deg,#14264a,#08111f);color:#fff;border-radius:28px 28px 0 0;border-top:2px solid #f5b301;padding:10px 16px}
@@ -128,6 +136,12 @@ button.sel2 small{display:block;color:#ffe29a;font-weight:400}
 .rm{background:var(--card);border-radius:18px;padding:16px;margin:12px 0;border-left:6px solid #f5b301}
 .rm b{font-size:18px}.rm a{color:#2F7DF6;font-weight:700}
 .gold{background:linear-gradient(120deg,#ffe29a,#f5b301)!important;color:#2b1d00!important;font-weight:700;border:0!important}
+.ic{box-shadow:0 6px 14px #2f7df640,inset 0 1px 0 #fff6}.ic svg{width:23px;height:23px;stroke-width:2}
+.grid button svg{box-sizing:content-box;width:22px;height:22px;padding:11px;border-radius:16px;color:#fff;stroke-width:2;background:linear-gradient(135deg,var(--a,#2F7DF6),var(--b,#22C58B));box-shadow:0 6px 14px #0b1f3a33,inset 0 1px 0 #fff6}
+.grid button:nth-child(4n+2){--a:#f0603f;--b:#f5a524}.grid button:nth-child(4n+3){--a:#7B61FF;--b:#d946ef}.grid button:nth-child(4n){--a:#0891b2;--b:#22C58B}
+nav .on svg{filter:drop-shadow(0 0 6px #22c58b);stroke-width:2.2}
+.ti{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:10px;color:#fff;background:linear-gradient(135deg,var(--a,#2F7DF6),var(--b,#22C58B));box-shadow:0 4px 10px #0003,inset 0 1px 0 #fff6;vertical-align:middle;margin-right:8px;flex:none}.ti svg{width:16px;height:16px;stroke-width:2;vertical-align:0}
+.rm a{display:inline-flex;align-items:center}
 </style><style>
 button{transition:transform .18s cubic-bezier(.2,.8,.2,1),filter .18s,background-color .3s,border-color .3s}
 button:active{transform:scale(.95);filter:brightness(1.1)}
@@ -142,6 +156,47 @@ button:active{transform:scale(.95);filter:brightness(1.1)}
 @keyframes up{from{opacity:0;transform:translateY(24px)}}
 @keyframes fade{from{opacity:0}}
 @keyframes sheet{from{transform:translateY(100%)}}
+/* ---------- premium icons and motion ---------- */
+.ti,.ic{position:relative;overflow:hidden;isolation:isolate;border:1px solid #ffffff55;box-shadow:0 8px 18px -4px #0b1f3a73,0 0 0 1px #f5b30155,inset 0 1px 0 #ffffffb0,inset 0 -6px 10px #0000002e!important}
+.ti::before,.ic::before{content:"";position:absolute;inset:0 0 52% 0;background:linear-gradient(#ffffff73,#ffffff0d);border-radius:inherit;z-index:-1}
+.ti svg,.ic svg{filter:drop-shadow(0 2px 2px #00000059)}
+.tap{position:fixed;z-index:50;width:18px;height:18px;margin:-9px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#fff 0,#f5b301aa 40%,transparent 70%)}
+@media (prefers-reduced-motion:no-preference){
+.tap{animation:tap .6s ease-out forwards}
+.ti::after,.ic::after{content:"";position:absolute;top:-50%;bottom:-50%;width:35%;left:-70%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,#ffffffb3,transparent);animation:sheen 4.5s ease-in-out infinite}
+}
+@media (prefers-reduced-motion:reduce){.tap{display:none}}
+@keyframes tap{to{transform:scale(6);opacity:0}}
+@keyframes sheen{0%,60%{left:-70%}85%,100%{left:150%}}
+.card{box-shadow:0 14px 30px -14px #0b1f3a66,inset 0 1px 0 #ffffff66}
+.p,.gold{box-shadow:0 10px 22px -10px #2f7df6,inset 0 1px 0 #ffffff80}
+@media (prefers-reduced-motion:no-preference){
+#app>section .card,#app>section .grid button{animation:rise2 .55s cubic-bezier(.2,.8,.2,1) backwards}
+.card:nth-child(2),.grid button:nth-child(2){animation-delay:.06s!important}.card:nth-child(3),.grid button:nth-child(3){animation-delay:.12s!important}.card:nth-child(4),.grid button:nth-child(4){animation-delay:.18s!important}.card:nth-child(n+5),.grid button:nth-child(n+5){animation-delay:.24s!important}
+nav .on svg{animation:pop2 .5s cubic-bezier(.3,1.9,.5,1)}
+.frb{animation:glow 2.4s ease-in-out infinite}
+}
+@keyframes rise2{from{opacity:0;transform:translateY(22px) scale(.97)}}
+@keyframes pop2{from{transform:scale(.5)}}
+@keyframes glow{50%{box-shadow:0 0 22px #f5b301cc}}
+#terms{position:fixed;inset:0;z-index:15;overflow-y:auto;background:radial-gradient(90% 50% at 50% 0,#1d3b6e,#08111f 70%);color:#f2f6ff;padding:calc(18px + env(safe-area-inset-top)) 16px 30px;text-align:left}
+#terms>div{max-width:440px;margin:auto}#terms header{text-align:center;margin-bottom:14px}
+#terms .seal{display:inline-grid;place-items:center;width:62px;height:62px;border-radius:22px;background:linear-gradient(135deg,#ffe29a,#f59e0b);color:#2b1d00;box-shadow:0 0 34px #f5b30180}
+#terms svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#terms .seal svg{width:34px;height:34px}
+#terms h2{margin:12px 0 2px;font-family:Georgia,serif;letter-spacing:.02em;color:#ffe29a;text-shadow:none}#terms small{color:#9daec8}
+#terms section{background:none;border:0;box-shadow:none;padding:0;margin:0}
+#terms article{display:flex;gap:12px;margin:10px 0;padding:14px;border-radius:18px;background:#ffffff0d;border:1px solid #ffffff1f;transition:background .3s,border-color .3s}
+#terms article.now{background:#f5b30124;border-color:#f5b301;box-shadow:0 0 22px #f5b30140}
+#terms em{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 13px system-ui;border:1px solid #f5b301;color:#ffe29a}
+#terms h4{margin:3px 0 6px;color:#ffe29a;font-size:15px}#terms p{margin:0;line-height:1.65;font-size:14px;color:#dbe6f7}
+#terms .tv,#terms .tc{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:8px 0;padding:14px;border-radius:30px;font:700 16px system-ui;cursor:pointer}
+#terms .tv{position:sticky;top:0;z-index:2;border:1px solid #fff6;background:linear-gradient(120deg,#ffe29a,#f5b301 60%,#f59e0b);color:#2b1d00;box-shadow:0 10px 26px -8px #f5b301}
+#terms .tc{background:#ffffff14;color:#fff;border:1px solid #ffffff40;box-shadow:none}
+#terms .eq{display:none;align-items:flex-end;gap:3px;height:18px}#terms .tv.on .eq{display:flex}#terms .eq i{width:4px;height:100%;border-radius:3px;background:#2b1d00;transform-origin:bottom;transform:scaleY(.5)}
+@media (prefers-reduced-motion:no-preference){#terms{animation:tin .35s ease}#terms .eq i{animation:eq .8s ease-in-out infinite alternate}#terms .eq i:nth-child(2){animation-delay:.25s}#terms .eq i:nth-child(3){animation-delay:.5s}#terms .eq i:nth-child(4){animation-delay:.15s}}
+@keyframes eq{from{transform:scaleY(.2)}to{transform:scaleY(1)}}@keyframes tin{from{opacity:0}}
+.termsbtn{background:linear-gradient(135deg,#0b1f3a,#1d3b6e)!important;color:#ffe29a!important;border:1px solid #f5b30199!important}
+.vsel{width:100%;margin:0 0 8px;padding:10px;font:13px system-ui;border-radius:12px;background:#0b172d;color:#f2f6ff;border:1px solid #ffffff33}
 </style></head><body>
 
 <div id="splash" aria-label="StudySaath">
@@ -186,9 +241,11 @@ document.readyState==="complete"?start():addEventListener("load",start)})();
 <script>
 const P={home:"M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10",family:"M9 11a4 4 0 100-8 4 4 0 000 8zM2 21v-1a6 6 0 0114 0v1M17 4a4 4 0 010 7M18 14a6 6 0 014 6v1",expense:"M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 8h6M9 12h6",borrow:"M12 3v12M7 10l5 5 5-5M4 21h16",lend:"M12 15V3M7 8l5-5 5 5M4 21h16",wallet:"M3 7a2 2 0 012-2h13v4M3 7v11a2 2 0 002 2h16V9H5a2 2 0 01-2-2zM16 14h2",save:"M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4",plus:"M12 5v14M5 12h14",edit:"M4 20h4L19 9l-4-4L4 16zM13 7l4 4",del:"M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14",repay:"M4 10a8 8 0 0114-4l2 2M20 3v5h-5M20 14a8 8 0 01-14 4l-2-2M4 21v-5h5",check:"M4 12l5 5L20 6",close:"M6 6l12 12M18 6L6 18",spark:"M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"};
 P.money=P.wallet;P.study="M12 6c-2-2-5-2-9-1v14c4-1 7-1 9 1 2-2 5-2 9-1V5c-4-1-7-1-9 1zM12 6v14";P.routine="M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2";P.profile="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0";
+Object.assign(P,{pin:"M12 21s7-6.2 7-11.5a7 7 0 10-14 0C5 14.800 12 21 12 21zM12 12a2.500 2.500 0 100-5 2.500 2.500 0 000 5z",user:"M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0",phone:"M5 3h4l2 5-2.500 1.500a11 11 0 006 6L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z",room:"M3 11l9-8 9 8M5 10v11h14V10M10 21v-6h4v6",clock:"M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2",gear:"M4 7h10M18 7h2M4 17h2M10 17h10M16 5a2 2 0 100 4 2 2 0 000-4zM8 15a2 2 0 100 4 2 2 0 000-4z",down:"M12 4v11M7 10l5 5 5-5M5 20h14",share:"M4 12v8h16v-8M12 15V3M7 8l5-5 5 5",door:"M6 21V3h12v18M4 21h16M14 12h1",eye:"M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7zM4 20L20 4",rupee:"M7 4h11M7 9h11M7 4c9 0 9 10 0 10l8 7",search:"M11 4a7 7 0 100 14 7 7 0 000-14zM16 16l5 5"});
 P.sun="M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5";P.moon="M20 14A8 8 0 019.5 4 8 8 0 1020 14z";P.globe="M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18";P.bell="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4";
 P.undo="M9 5L4 10l5 5M4 10h10a6 6 0 010 12h-3";P.redo="M15 5l5 5-5 5M20 10H10a6 6 0 000 12h3";
 const ico=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const tile=(n,a="#2F7DF6",b="#22C58B")=>`<span class="ti" style="--a:${a};--b:${b}">${ico(n)}</span>`;
 const still=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
 const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
 let cfg={name:"",cur:"₹",target:2,start:0,pomo:0,mode:"",fired:{}};
@@ -328,7 +385,7 @@ function greet(){const h=new Date().getHours();return h>=5&&h<12?L("Good morning
 addEventListener("visibilitychange",()=>{if(!document.hidden&&!fm)render()});
 function home(){
  const t=totals(),coach=of("COACHING").map(c=>{const s=kids(c.id,"ATT").find(a=>a.date==today())?.status;return `${esc(c.name)}: ${s?L(...PA.find(x=>x[0]==s).slice(1)):L("not marked","दर्ज नहीं")}`}).join("<br>");
- return `<div class="card hero" style="position:relative"><button class="frb" onclick="openRooms()">🏠 ${L("Find my room","रूम खोजें")}</button><h3 style="margin-top:44px">${greet()}, ${esc(cfg.name||L("Student","विद्यार्थी"))}</h3><div class="m">${new Date().toLocaleDateString(lang=="hi"?"hi-IN":"en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</div><p class="m">${L("Available balance","उपलब्ध बैलेंस")}</p><b>${rs(t.bal)}</b></div>`+
+ return `<div class="card hero" style="position:relative"><button class="frb" onclick="openRooms()">${ico("room")} ${L("Find my room","रूम खोजें")}</button><h3 style="margin-top:44px">${greet()}, ${esc(cfg.name||L("Student","विद्यार्थी"))}</h3><div class="m">${new Date().toLocaleDateString(lang=="hi"?"hi-IN":"en-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</div><p class="m">${L("Available balance","उपलब्ध बैलेंस")}</p><b>${rs(t.bal)}</b></div>`+
  stat(L("Money from family","परिवार से मिले पैसे"),rs(t.F),"family")+stat(L("Total expenses","कुल खर्च"),rs(t.X),"expense","#f0603f","#f5a524")+stat(L("Remaining savings","बची हुई बचत"),rs(t.F-t.X),"save")+stat(L("Borrowed, still to repay","लौटाना बाकी"),rs(t.B-t.rb),"borrow","#7B61FF","#b06bff")+stat(L("Lent, still to recover","वापस लेना बाकी"),rs(t.Le-t.rl),"lend","#0891b2","#2FC6F6")+stat(L("Pending tuition fees","बाकी ट्यूशन फ़ीस"),rs(t.tp),"wallet")+stat(L("Studied today","आज की पढ़ाई"),hrs(studied(today())),"study")+
  item("check",L("Today's coaching attendance","आज की कोचिंग हाज़िरी"),coach||L("No coaching added","कोचिंग नहीं जोड़ी"))+
  item("bell",L("Alarms and reminders","अलार्म और रिमाइंडर"),nextAlarms().slice(0,3).map(a=>`${esc(a.time)} • ${esc(a.name)}`).join("<br>")||L("None set","कोई नहीं"))+
@@ -473,7 +530,7 @@ function studentDetail(e){
  const a=attendance(e.id),[c,t,v]=badge(e);
  return `<div class="${anim=="in-detail"?anim:""}"><button style="--i:0;width:auto;border-radius:30px;padding:9px 18px" onclick="closeStudent()">‹ ${L("All students","सभी विद्यार्थी")}</button>
  <div class="card hero" style="--i:1"><div class="head"><span class="av">${esc([...String(e.name||"?")][0].toUpperCase())}</span><div class="who"><b style="display:block;font-size:20px;color:#fff">${esc(e.name)}</b><span class="m">${L("Class","कक्षा")} ${esc(e.cls)}</span></div><span class="badge ${c}" style="background:${c=="red"?"#e5383f":c=="green"?"#0f9d6e":"#8b97ab"}">${t}${v?`<span style="font-size:13px">${v}</span>`:""}</span></div></div>
- <div class="card" style="--i:2"><div class="m">${L("Guardian","अभिभावक")}</div><b>${esc(e.guardian||"–")}</b>${e.phone?`<br><a class="call" href="tel:${esc(String(e.phone).replace(/[^\d+]/g,""))}">☎ ${esc(e.phone)}</a>`:""}<p class="m">${esc(e.subjects)}${e.school?" • "+esc(e.school):""}<br>${days(e.days)} • ${esc(e.time)}</p></div>
+ <div class="card" style="--i:2"><div class="m">${L("Guardian","अभिभावक")}</div><b>${esc(e.guardian||"–")}</b>${e.phone?`<br><a class="call" href="tel:${esc(String(e.phone).replace(/[^\d+]/g,""))}">${ico("phone")} ${esc(e.phone)}</a>`:""}<p class="m">${esc(e.subjects)}${e.school?" • "+esc(e.school):""}<br>${days(e.days)} • ${esc(e.time)}</p></div>
  <div class="card" style="--i:3">${feeBox(e)}<div class="m" style="margin:8px 0">${L("Total fees","कुल फ़ीस")} ${rs(feeDue(e))} • ${L("Paid","मिली")} ${rs(sum(kids(e.id,"FEE")))} • ${L("Pending","बाकी")} ${rs(pending(e))}</div>${btn("wallet",L("Record fee","फ़ीस दर्ज करें"),`openForm('FEE',${e.id})`)}${payments(e)}</div>
  <div class="card" style="--i:4"><div class="m">${L("Present","उपस्थित")} ${a.P} • ${L("Absent","अनुपस्थित")} ${a.A} • ${L("Holiday","छुट्टी")} ${a.H} • ${L("Leave","अवकाश")} ${a.Lv}</div>${marks(e,[...PA,["L","Leave","अवकाश"]])}${actions(e)}</div></div>`;
 }
@@ -557,7 +614,7 @@ function startFocus(id){
 }
 function showFocus(){
  let el=document.getElementById("focus");if(!el){el=document.createElement("div");el.id="focus";document.body.appendChild(el)}
- el.innerHTML=`<div class="m" style="color:#B8C7E0">🔒 ${L("Focus mode","फ़ोकस मोड")}</div><h2 style="margin:0">${esc(cfg.focus.name)}</h2><div class="dial" id="dial" style="--p:0"><div><b id="left"></b><span style="color:#B8C7E0">${L("remaining","बाकी")}</span></div></div><p>${L("Keep studying. The timer pauses if you leave this screen.","पढ़ते रहो। इस स्क्रीन से हटे तो टाइमर रुक जाएगा।")}</p><div id="away" style="color:#f5a524"></div>
+ el.innerHTML=`<div class="m" style="color:#B8C7E0">${ico("save")} ${L("Focus mode","फ़ोकस मोड")}</div><h2 style="margin:0">${esc(cfg.focus.name)}</h2><div class="dial" id="dial" style="--p:0"><div><b id="left"></b><span style="color:#B8C7E0">${L("remaining","बाकी")}</span></div></div><p>${L("Keep studying. The timer pauses if you leave this screen.","पढ़ते रहो। इस स्क्रीन से हटे तो टाइमर रुक जाएगा।")}</p><div id="away" style="color:#f5a524"></div>
  ${cfg.pin?`<input id="stopPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="${L("Parent PIN","माता-पिता का PIN")}"><button onclick="pinStop()">${L("Stop with PIN","PIN से रोकें")}</button>`:`<button id="sos" style="background:#ffffff14;color:#fff">${L("Emergency: hold 10 seconds","इमरजेंसी: 10 सेकंड दबाकर रखें")}</button>`}`;
  const sos=el.querySelector("#sos");
  if(sos){sos.onpointerdown=()=>{clearTimeout(hold);hold=setTimeout(()=>endFocus(false),10000)};sos.onpointerup=sos.onpointerleave=sos.onpointercancel=()=>clearTimeout(hold)}
@@ -634,17 +691,19 @@ const csv=()=>{const cols=["type","date","month","sname","done","guardian","phon
 function profilePage(){
  const t=totals(),m=[5,4,3,2,1,0].map(n=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-n);return iso(d).slice(0,7)});
  const c=of("COACHING").map(x=>attendance(x.id)),p=c.reduce((s,a)=>s+a.P,0),n=c.reduce((s,a)=>s+a.P+a.A,0);
- const info=(e,h,en,hi)=>`<details class="card"><summary>${L(e,h)}</summary><p class="m">${L(en,hi)}</p></details>`;
+ const info=(e,h,en,hi)=>`<div class="sayrow acc"><details class="card sayme"><summary>${L(e,h)}</summary><p class="m">${L(en,hi)}</p></details>${spk(e)}</div>`;
  return `<div class="card"><label class="f">${L("Your name","आपका नाम")}</label><input value="${esc(cfg.name)}" onchange="cfg.name=this.value.trim();saveCfg();render()"><label class="f">${L("Currency","मुद्रा")}</label><select onchange="cfg.cur=this.value;saveCfg();render()">${["₹","$","€","£"].map(x=>`<option ${cfg.cur==x?"selected":""}>${x}</option>`).join("")}</select></div>`+
  `<h3>${L("Reports","रिपोर्ट")}</h3><div class="card">${[[L("Family money received","परिवार से मिले"),rs(t.F)],[L("Total expenses","कुल खर्च"),rs(t.X)],[L("Remaining balance","बचा बैलेंस"),rs(t.bal)],[L("Borrowed","उधार लिया"),rs(t.B)],[L("Lent","उधार दिया"),rs(t.Le)],[L("Tuition income","ट्यूशन कमाई"),rs(t.tin)],[L("Pending tuition fees","बाकी ट्यूशन फ़ीस"),rs(t.tp)],[L("Coaching attendance","कोचिंग हाज़िरी"),n?Math.round(p/n*100)+"%":"–"],[L("Total study hours","कुल पढ़ाई"),hrs(of("SESSION").reduce((s,e)=>s+e.secs,0))]].map(r=>`<div style="display:flex;justify-content:space-between;padding:5px 0"><span>${r[0]}</span><b>${r[1]}</b></div>`).join("")}</div>`+
  `<div class="card"><b>${L("Monthly savings","महीने की बचत")}</b>${columns(m.map(k=>sum(of("FAMILY").filter(e=>e.date.startsWith(k)))-sum(of("EXPENSE").filter(e=>e.date.startsWith(k)))),m.map(k=>k.slice(5)),v=>Math.round(v/100))}</div>`+
  `<h3>${L("Export and backup","एक्सपोर्ट और बैकअप")}</h3><div class="card">${btn("save",L("Copy CSV report","CSV रिपोर्ट कॉपी करें"),"copyOut(csv())")}${btn("save",L("Copy backup","बैकअप कॉपी करें"),"copyOut(JSON.stringify(data))")}<textarea id="io" placeholder="${L("Paste a backup here to restore","वापस लाने के लिए बैकअप यहाँ पेस्ट करें")}"></textarea>${btn("repay",L("Restore backup","बैकअप वापस लाएँ"),"restore(this)")}<div class="m">${esc(note)}</div></div>`+
  info("Privacy","गोपनीयता","Your entries stay on this device only. The app does not send them anywhere.","आपकी एंट्री सिर्फ़ इसी फ़ोन में रहती है। ऐप इन्हें कहीं नहीं भेजता।")+
- info("Terms","नियम","This is an early test version. Keep your own record of important money matters.","यह शुरुआती जाँच वाला वर्ज़न है। ज़रूरी हिसाब अलग से भी रखें।")+
+ `<div class="sayrow acc"><div class="sayme">${btn("save",L("Terms and conditions","नियम और शर्तें"),"openTerms()","termsbtn")}</div>${spk("Terms")}</div>`+
  info("Help","मदद","Swipe or tap the bottom bar to move. Use Copy backup before clearing your browser.","आगे-पीछे जाने के लिए स्वाइप करें या नीचे बार दबाएँ। ब्राउज़र साफ़ करने से पहले बैकअप कॉपी करें।")+
  `<div class="card">${btn("plus",L("Add to home screen","होम स्क्रीन पर जोड़ें"),"installApp()","p")}${btn("family",L("Share app","ऐप शेयर करें"),"shareApp()")}</div>`+
  btn("del",L("Delete all my data","मेरा सारा डेटा हटाएँ"),"wipe(this)");
 }
+let reading="";
+const spk=k=>`<button type="button" class="spk${reading==k?" on":""}" data-say="${k}" aria-pressed="${reading==k}" aria-label="${L("Listen","सुनें")}" onclick="sayCard(this)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg></button>`;
 const PAGES=[home,moneyPage,studyPage,routinePage,profilePage];
 const TABS=[["home","Home","होम"],["money","Money","पैसे"],["study","Study","पढ़ाई"],["routine","Routine","दिनचर्या"],["profile","Profile","प्रोफ़ाइल"]];
 const top_=document.getElementById("top");
@@ -796,10 +855,10 @@ const clean=e=>({...e,parent:e.parent||0,date:typeof e.date=="string"?e.date:tod
 function wipe(b){if(!b.dataset.ok){b.dataset.ok=1;b.textContent=L("Deletes everything. Tap again.","सब कुछ हट जाएगा। दोबारा दबाएँ।");return}data=[];cfg={name:"",cur:"₹",target:2,start:0,pomo:0,fired:{}};save();saveCfg();render()}
 function demo(){const d=today(),m=(type,amt,x)=>({id:nid++,type,amt:amt*100,date:d,parent:0,note:"Demo",name:"",...x});
  data=[m("FAMILY",10000),m("EXPENSE",3500,{cat:"Room rent",src:"UPI"}),m("EXPENSE",1200,{cat:"Food",src:"Cash"}),m("BORROW",500,{name:"Dost A"}),m("LEND",300,{name:"Dost B"})].map(clean);save();render()}
-function switchLang(){lang=lang=='hi'?'en':'hi';store('ssLang',lang);render()}
+function switchLang(){pick("भाषा चुनें / Choose language",[["hi","हिन्दी","Hindi"],["en","English","अंग्रेज़ी"]],lang,v=>{stopTerms();lang=v;store("ssLang",v);render()})}
 function chrome_(){
  document.documentElement.dataset.theme=theme;document.documentElement.lang=lang;
- top_.innerHTML=`<button class="bk" style="margin-right:auto!important" onclick="goBack()" aria-label="${L("Back","पीछे")}"><span>‹</span>${L("Back","पीछे")}</button>`+btn("globe",lang=="hi"?"English":"हिन्दी","switchLang()")+btn(theme=="dark"?"sun":"moon",theme=="dark"?L("Day","दिन"):L("Dark","रात"),"theme=theme=='dark'?'light':'dark';store('ssTheme',theme);render()");
+ top_.innerHTML=`<button class="bk" style="margin-right:auto!important" onclick="goBack()" aria-label="${L("Back","पीछे")}"><span>‹</span>${L("Back","पीछे")}</button>`+btn("globe",lang=="hi"?"हिन्दी ▾":"English ▾","switchLang()")+btn(theme=="dark"?"sun":"moon",theme=="dark"?L("Day","दिन"):L("Dark","रात"),"theme=theme=='dark'?'light':'dark';store('ssTheme',theme);render()");
  nav.querySelectorAll("button span").forEach((x,i)=>x.textContent=L(TABS[i][1],TABS[i][2]));
 }
 data=data.map(clean);snap=state();
@@ -823,7 +882,7 @@ function render(){
 }
 function paint(){
  clearTimeout(seenT);seenT=setTimeout(()=>{if(tab!==seen){if(!backing)trail.push(seen);seen=tab}backing=false},250);
- const pos=W()?app.scrollLeft/W():tab,f=still()?0:Math.sin(Math.PI*(pos-Math.floor(pos)));
+ const pos=W()?app.scrollLeft/W():tab;if(reading&&Math.round(pos)!=4)stopTerms();const f=still()?0:Math.sin(Math.PI*(pos-Math.floor(pos)));
  pill.style.transform=`translateX(${pos*100}%) scale(${1+f*.3},${1-f*.12})`;
  pill.style.filter=f>.05?`blur(${f*1.5}px)`:"none";
  bg.style.transform=`translate3d(${-pos*14}vw,0,0)`;
@@ -835,6 +894,7 @@ let raf=0,drag=null,eat=false;
 app.addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(!fm&&!drag)tab=Math.round(app.scrollLeft/W());paint()})},{passive:true});
 const slideTo=i=>app.scrollTo({left:i*W(),behavior:still()?"auto":"smooth"});
 function go(i){
+ if(reading&&i!=4)stopTerms();
  if(fm){fm=null;render()}
  if(i==2&&tab==2&&(openStu!==null||openSub!==null))closeStudent();
  tab=i;slideTo(i);
@@ -862,9 +922,7 @@ setInterval(clock,1000);setInterval(focusTick,500);if(cfg.focus)showFocus();setI
 // ---------- find my room ----------
 const ADMIN_WHATSAPP=""; // 91XXXXXXXXXX
 const STATES="Andhra Pradesh,Arunachal Pradesh,Assam,Bihar,Chhattisgarh,Goa,Gujarat,Haryana,Himachal Pradesh,Jharkhand,Karnataka,Kerala,Madhya Pradesh,Maharashtra,Manipur,Meghalaya,Mizoram,Nagaland,Odisha,Punjab,Rajasthan,Sikkim,Tamil Nadu,Telangana,Tripura,Uttar Pradesh,Uttarakhand,West Bengal,Andaman and Nicobar Islands,Chandigarh,Dadra and Nagar Haveli and Daman and Diu,Delhi,Jammu and Kashmir,Ladakh,Lakshadweep,Puducherry".split(",");
-let DB={rooms:[],access:[]},rs_="",rd_="",rPaid={},rmsg="";
-const me=()=>store("ssRoom")||"";
-const norm=v=>{v=v.trim().toLowerCase();return v.includes("@")?v:v.replace(/\D/g,"").slice(-10)};
+let DB={rooms:[]},rs_="",rd_="",rmsg="";
 async function openRooms(){
  let el=document.getElementById("rooms");
  if(!el){el=document.createElement("div");el.id="rooms";document.body.appendChild(el)}
@@ -874,49 +932,7 @@ async function openRooms(){
  drawRooms();
 }
 function fadeOut(el){if(!el)return;el.removeAttribute("id");el.style.pointerEvents="none";if(still()||!el.animate)return el.remove();el.animate([{opacity:1},{opacity:0,transform:"translateY(28px)"}],{duration:260,easing:"ease-in",fill:"forwards"}).onfinish=()=>el.remove()}
-function closeRooms(){fadeOut(document.getElementById("rooms"));rPaid={}}
-function joinRoom(){
- const v=norm(document.getElementById("rid").value);
- if(!/^(\d{10}|\S+@\S+\.\S+)$/.test(v))return toast(L("Enter a 10 digit number or Gmail","10 अंक का नंबर या Gmail लिखें"));
- store("ssRoom",v);drawRooms();
-}
-const PAY_EMAIL="rxxyadav2@gmail.com";
-const QR="data:image/png;base64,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";
-function askPin(){const f=document.getElementById("payBox");f.hidden=false;f.scrollIntoView({behavior:"smooth"})}
-const pinMsg=f=>"नमस्ते,\nमैंने StudySaath पर रूम के लिए ₹50 platform fee का पेमेंट कर दिया है। मुझे PIN चाहिए, ताकि मैं रूम के मालिक का मोबाइल नंबर देख सकूँ।\n\nमोबाइल नंबर: "+f.mobile.value+"\nGmail: "+f.email.value+"\nRegistered ID (PIN इसी के लिए बनाएँ): "+me()+(f.room.value?"\nरूम: "+f.room.value:"")+"\n\nकृपया पेमेंट जाँचकर मेरा PIN भेज दें। धन्यवाद।";
-function copyMsg(f){
-  if(!f.reportValidity())return;
-  const text=pinMsg(f),fail=()=>alarmBox(text);
-  if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>toast(L("Message copied","मैसेज कॉपी हो गया")),fail);
-  else fail();
-}
-function sendPay(f,e){
-  const subject="PIN मांगे - StudySaath";
-  const body=pinMsg(f);
-  const mail=()=>{location.href="mailto:"+PAY_EMAIL+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body+"\n\n(पेमेंट का screenshot attach करें)")};
-  mail();return false;
-}
-const payBox=()=>`<form id="payBox" hidden onsubmit="return sendPay(this,event)"><input type="hidden" name="room">
-<div style="margin:14px 0;padding:18px 14px;text-align:center;border-radius:20px;border:1px solid #f5b301;background:linear-gradient(145deg,#0b1f3a,#1d3b6e);color:#fff"><div style="color:#ffe29a;font-weight:700">⭐ Platform Fee</div><div style="font-size:44px;font-weight:800;color:#f5b301">₹50</div><div>Pay ₹50 platform fee to find your room and get your PIN to unlock the room owner’s mobile number</div></div>
-<p><b>1. ${L("Pay ₹50 using this QR","इस QR से ₹50 पेमेंट करें")}</b></p><img src="${QR}" alt="UPI payment QR code" style="display:block;width:60%;max-width:220px;margin:0 auto;border-radius:16px;border:3px solid #f5b301">
-<p><a download="studysaath-payment-qr.png" href="${QR}">⬇ ${L("Save QR, then open it from gallery in your UPI app","QR save करें, फिर UPI ऐप में gallery से खोलें")}</a></p>
-<p><b>${L("Your mobile number","आपका मोबाइल नंबर")}</b></p><input type="tel" name="mobile" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required placeholder="${L("10 digit number","10 अंक का नंबर")}" value="${me().includes("@")?"":esc(me())}">
- <p><b>${L("Your Gmail (PIN will come here)","आपका Gmail (PIN इसी पर आएगा)")}</b></p><input type="email" name="email" required placeholder="name@gmail.com" value="${me().includes("@")?esc(me()):""}">
- <p><b>2. ${L("After Gmail opens, attach your payment screenshot with 📎 and press Send.","Gmail खुलने पर 📎 से payment का screenshot लगाएँ और Send दबाएँ।")}</b></p>
- <button class="gold">${L("Send message to ask for PIN","PIN माँगने के लिए मैसेज भेजें")}</button>
- <button type="button" onclick="copyMsg(this.form)">${L("Copy message","मैसेज कॉपी करें")}</button>
- <p style="text-align:center;user-select:all">Gmail: <b>${PAY_EMAIL}</b></p></form>`;
-const un=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
-async function unlock(){
- const pin=document.getElementById("rpin").value.trim().toUpperCase(),enc=new TextEncoder();
- const base=await crypto.subtle.importKey("raw",enc.encode(me()+"|"+pin),"PBKDF2",false,["deriveKey"]);
- for(const a of DB.access){try{
-  const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:un(a.s),iterations:150000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
-  rPaid=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:un(a.i)},key,un(a.d))));
-  drawRooms();return toast(L("Premium unlocked","प्रीमियम खुल गया"));
- }catch(e){}}
- toast(L("Wrong PIN for this number or Gmail","इस नंबर या Gmail के लिए PIN गलत है"));
-}
+function closeRooms(){fadeOut(document.getElementById("rooms"))}
 const DIST={"Andhra Pradesh":["Alluri Sitharama Raju","Anakapalli","Anantapur","Annamayya","Bapatla","Chittoor","Dr. B.R. Ambedkar Konaseema","East Godavari","Eluru","Guntur","Kakinada","Krishna","Kurnool","Markapuram","Nandyal","NTR","Palnadu","Parvathipuram Manyam","Polavaram","Prakasam","Sri Potti Sriramulu Nellore","Sri Sathya Sai","Srikakulam","Tirupati","Visakhapatnam","Vizianagaram","West Godavari","YSR Kadapa"],"Arunachal Pradesh":["Anjaw","Bichom","Changlang","Dibang Valley","East Kameng","East Siang","Kamle","Keyi Panyor","Kra Daadi","Kurung Kumey","Lepa Rada","Lohit","Longding","Lower Dibang Valley","Lower Siang","Lower Subansiri","Namsai","Pakke-Kessang","Papum Pare","Shi Yomi","Siang","Tawang","Tirap","Upper Siang","Upper Subansiri","West Kameng","West Siang","Itanagar Capital Complex"],"Assam":["Bajali","Baksa","Barpeta","Biswanath","Bongaigaon","Cachar","Charaideo","Chirang","Darrang","Dhemaji","Dhubri","Dibrugarh","Dima Hasao","Goalpara","Golaghat","Hailakandi","Hojai","Jorhat","Kamrup","Kamrup Metropolitan","Karbi Anglong","Kokrajhar","Lakhimpur","Majuli","Morigaon","Nagaon","Nalbari","Sivasagar","Sonitpur","South Salmara-Mankachar","Sribhumi","Tamulpur","Tinsukia","Udalguri","West Karbi Anglong"],"Bihar":["Araria","Arwal","Aurangabad","Banka","Begusarai","Bhagalpur","Bhojpur","Buxar","Darbhanga","East Champaran","Gaya","Gopalganj","Jamui","Jehanabad","Kaimur","Katihar","Khagaria","Kishanganj","Lakhisarai","Madhepura","Madhubani","Munger","Muzaffarpur","Nalanda","Nawada","Patna","Purnia","Rohtas","Saharsa","Samastipur","Saran","Sheikhpura","Sheohar","Sitamarhi","Siwan","Supaul","Vaishali","West Champaran"],"Chhattisgarh":["Balod","Baloda Bazar","Balrampur","Bastar","Bemetara","Bijapur","Bilaspur","Dantewada","Dhamtari","Durg","Gariaband","Gaurela-Pendra-Marwahi","Janjgir-Champa","Jashpur","Kabirdham","Kanker","Khairagarh-Chhuikhadan-Gandai","Kondagaon","Korba","Koriya","Mahasamund","Manendragarh-Chirmiri-Bharatpur","Mohla-Manpur-Ambagarh Chowki","Mungeli","Narayanpur","Raigarh","Raipur","Rajnandgaon","Sakti","Sarangarh-Bilaigarh","Sukma","Surajpur","Surguja"],"Goa":["North Goa","South Goa","Kushavati"],"Gujarat":["Ahmedabad","Amreli","Anand","Aravalli","Banaskantha","Bharuch","Bhavnagar","Botad","Chhota Udaipur","Dahod","Dang","Devbhumi Dwarka","Gandhinagar","Gir Somnath","Jamnagar","Junagadh","Kheda","Kutch","Mahisagar","Mehsana","Morbi","Narmada","Navsari","Panchmahal","Patan","Porbandar","Rajkot","Sabarkantha","Surat","Surendranagar","Tapi","Vadodara","Valsad","Vav-Tharad"],"Haryana":["Ambala","Bhiwani","Charkhi Dadri","Faridabad","Fatehabad","Gurugram","Hansi","Hisar","Jhajjar","Jind","Kaithal","Karnal","Kurukshetra","Mahendragarh","Nuh","Palwal","Panchkula","Panipat","Rewari","Rohtak","Sirsa","Sonipat","Yamunanagar"],"Himachal Pradesh":["Bilaspur","Chamba","Hamirpur","Kangra","Kinnaur","Kullu","Lahaul and Spiti","Mandi","Shimla","Sirmaur","Solan","Una"],"Jharkhand":["Bokaro","Chatra","Deoghar","Dhanbad","Dumka","East Singhbhum","Garhwa","Giridih","Godda","Gumla","Hazaribagh","Jamtara","Khunti","Koderma","Latehar","Lohardaga","Pakur","Palamu","Ramgarh","Ranchi","Sahibganj","Seraikela Kharsawan","Simdega","West Singhbhum"],"Karnataka":["Bagalkot","Ballari","Belagavi","Bengaluru Rural","Bengaluru South","Bengaluru Urban","Bidar","Chamarajanagar","Chikkaballapur","Chikkamagaluru","Chitradurga","Dakshina Kannada","Davanagere","Dharwad","Gadag","Hassan","Haveri","Kalaburagi","Kodagu","Kolar","Koppal","Mandya","Mysuru","Raichur","Shivamogga","Tumakuru","Udupi","Uttara Kannada","Vijayanagara","Vijayapura","Yadgir"],"Kerala":["Alappuzha","Ernakulam","Idukki","Kannur","Kasaragod","Kollam","Kottayam","Kozhikode","Malappuram","Palakkad","Pathanamthitta","Thiruvananthapuram","Thrissur","Wayanad"],"Madhya Pradesh":["Agar Malwa","Alirajpur","Anuppur","Ashoknagar","Balaghat","Barwani","Betul","Bhind","Bhopal","Burhanpur","Chhatarpur","Chhindwara","Damoh","Datia","Dewas","Dhar","Dindori","Guna","Gwalior","Harda","Indore","Jabalpur","Jhabua","Katni","Khandwa","Khargone","Maihar","Mandla","Mandsaur","Mauganj","Morena","Narmadapuram","Narsinghpur","Neemuch","Niwari","Pandhurna","Panna","Raisen","Rajgarh","Ratlam","Rewa","Sagar","Satna","Sehore","Seoni","Shahdol","Shajapur","Sheopur","Shivpuri","Sidhi","Singrauli","Tikamgarh","Ujjain","Umaria","Vidisha"],"Maharashtra":["Ahilyanagar","Akola","Amravati","Beed","Bhandara","Buldhana","Chandrapur","Chhatrapati Sambhajinagar","Dharashiv","Dhule","Gadchiroli","Gondia","Hingoli","Jalgaon","Jalna","Kolhapur","Latur","Mumbai City","Mumbai Suburban","Nagpur","Nanded","Nandurbar","Nashik","Palghar","Parbhani","Pune","Raigad","Ratnagiri","Sangli","Satara","Sindhudurg","Solapur","Thane","Wardha","Washim","Yavatmal"],"Manipur":["Bishnupur","Chandel","Churachandpur","Imphal East","Imphal West","Jiribam","Kakching","Kamjong","Kangpokpi","Noney","Pherzawl","Senapati","Tamenglong","Tengnoupal","Thoubal","Ukhrul"],"Meghalaya":["East Garo Hills","East Jaintia Hills","East Khasi Hills","Eastern West Khasi Hills","North Garo Hills","Ri Bhoi","South Garo Hills","South West Garo Hills","South West Khasi Hills","West Garo Hills","West Jaintia Hills","West Khasi Hills"],"Mizoram":["Aizawl","Champhai","Hnahthial","Khawzawl","Kolasib","Lawngtlai","Lunglei","Mamit","Saitual","Serchhip","Siaha"],"Nagaland":["Chumoukedima","Dimapur","Kiphire","Kohima","Longleng","Meluri","Mokokchung","Mon","Niuland","Noklak","Peren","Phek","Shamator","Tseminyu","Tuensang","Wokha","Zunheboto"],"Odisha":["Angul","Balangir","Balasore","Bargarh","Bhadrak","Boudh","Cuttack","Deogarh","Dhenkanal","Gajapati","Ganjam","Jagatsinghpur","Jajpur","Jharsuguda","Kalahandi","Kandhamal","Kendrapara","Keonjhar","Khordha","Koraput","Malkangiri","Mayurbhanj","Nabarangpur","Nayagarh","Nuapada","Puri","Rayagada","Sambalpur","Subarnapur","Sundargarh"],"Punjab":["Amritsar","Barnala","Bathinda","Faridkot","Fatehgarh Sahib","Fazilka","Ferozepur","Gurdaspur","Hoshiarpur","Jalandhar","Kapurthala","Ludhiana","Malerkotla","Mansa","Moga","Pathankot","Patiala","Rupnagar","Sahibzada Ajit Singh Nagar (Mohali)","Sangrur","Shaheed Bhagat Singh Nagar","Sri Muktsar Sahib","Tarn Taran"],"Rajasthan":["Ajmer","Alwar","Balotra","Banswara","Baran","Barmer","Beawar","Bharatpur","Bhilwara","Bikaner","Bundi","Chittorgarh","Churu","Dausa","Deeg","Dholpur","Didwana-Kuchaman","Dungarpur","Hanumangarh","Jaipur","Jaisalmer","Jalore","Jhalawar","Jhunjhunu","Jodhpur","Karauli","Khairthal-Tijara","Kota","Kotputli-Behror","Nagaur","Pali","Phalodi","Pratapgarh","Rajsamand","Salumbar","Sawai Madhopur","Sikar","Sirohi","Sri Ganganagar","Tonk","Udaipur"],"Sikkim":["Gangtok","Gyalshing","Mangan","Namchi","Pakyong","Soreng"],"Tamil Nadu":["Ariyalur","Chengalpattu","Chennai","Coimbatore","Cuddalore","Dharmapuri","Dindigul","Erode","Kallakurichi","Kanchipuram","Kanniyakumari","Karur","Krishnagiri","Madurai","Mayiladuthurai","Nagapattinam","Namakkal","Nilgiris","Perambalur","Pudukkottai","Ramanathapuram","Ranipet","Salem","Sivaganga","Tenkasi","Thanjavur","Theni","Thoothukudi","Tiruchirappalli","Tirunelveli","Tirupathur","Tiruppur","Tiruvallur","Tiruvannamalai","Tiruvarur","Vellore","Viluppuram","Virudhunagar"],"Telangana":["Adilabad","Bhadradri Kothagudem","Hanumakonda","Hyderabad","Jagtial","Jangaon","Jayashankar Bhupalpally","Jogulamba Gadwal","Kamareddy","Karimnagar","Khammam","Kumuram Bheem Asifabad","Mahabubabad","Mahabubnagar","Mancherial","Medak","Medchal-Malkajgiri","Mulugu","Nagarkurnool","Nalgonda","Narayanpet","Nirmal","Nizamabad","Peddapalli","Rajanna Sircilla","Rangareddy","Sangareddy","Siddipet","Suryapet","Vikarabad","Wanaparthy","Warangal","Yadadri Bhuvanagiri"],"Tripura":["Dhalai","Gomati","Khowai","North Tripura","Sepahijala","South Tripura","Unakoti","West Tripura"],"Uttar Pradesh":["Agra","Aligarh","Ambedkar Nagar","Amethi","Amroha","Auraiya","Ayodhya","Azamgarh","Baghpat","Bahraich","Ballia","Balrampur","Banda","Barabanki","Bareilly","Basti","Bhadohi","Bijnor","Budaun","Bulandshahr","Chandauli","Chitrakoot","Deoria","Etah","Etawah","Farrukhabad","Fatehpur","Firozabad","Gautam Buddha Nagar","Ghaziabad","Ghazipur","Gonda","Gorakhpur","Hamirpur","Hapur","Hardoi","Hathras","Jalaun","Jaunpur","Jhansi","Kannauj","Kanpur Dehat","Kanpur Nagar","Kasganj","Kaushambi","Kheri","Kushinagar","Lalitpur","Lucknow","Maharajganj","Mahoba","Mainpuri","Mathura","Mau","Meerut","Mirzapur","Moradabad","Muzaffarnagar","Pilibhit","Pratapgarh","Prayagraj","Raebareli","Rampur","Saharanpur","Sambhal","Sant Kabir Nagar","Shahjahanpur","Shamli","Shravasti","Siddharthnagar","Sitapur","Sonbhadra","Sultanpur","Unnao","Varanasi"],"Uttarakhand":["Almora","Bageshwar","Chamoli","Champawat","Dehradun","Haridwar","Nainital","Pauri Garhwal","Pithoragarh","Rudraprayag","Tehri Garhwal","Udham Singh Nagar","Uttarkashi"],"West Bengal":["Alipurduar","Bankura","Birbhum","Cooch Behar","Dakshin Dinajpur","Darjeeling","Hooghly","Howrah","Jalpaiguri","Jhargram","Kalimpong","Kolkata","Malda","Murshidabad","Nadia","North 24 Parganas","Paschim Bardhaman","Paschim Medinipur","Purba Bardhaman","Purba Medinipur","Purulia","South 24 Parganas","Uttar Dinajpur"],"Andaman and Nicobar Islands":["Nicobar","North and Middle Andaman","South Andaman"],"Chandigarh":["Chandigarh"],"Dadra and Nagar Haveli and Daman and Diu":["Dadra and Nagar Haveli","Daman","Diu"],"Delhi":["Central Delhi","Central North Delhi","East Delhi","New Delhi","North Delhi","North East Delhi","North West Delhi","Old Delhi","Outer North Delhi","South Delhi","South East Delhi","South West Delhi","West Delhi"],"Jammu and Kashmir":["Anantnag","Bandipora","Baramulla","Budgam","Doda","Ganderbal","Jammu","Kathua","Kishtwar","Kulgam","Kupwara","Poonch","Pulwama","Rajouri","Ramban","Reasi","Samba","Shopian","Srinagar","Udhampur"],"Ladakh":["Changthang","Drass","Kargil","Leh","Nubra","Sham","Zanskar"],"Lakshadweep":["Lakshadweep"],"Puducherry":["Karaikal","Mahe","Puducherry","Yanam"]};
 function pick(title,items,cur,done){
  const w=document.createElement("div");w.className="pk";
@@ -934,20 +950,16 @@ function pickDist(){const all=(rs_?[rs_]:STATES).flatMap(st=>(DIST[st]||[]).map(
  pick(L("Choose district","जिला चुनें"),[["",L("All districts","सभी जिले"),vac(rs_)],...all],rd_?rs_+"|"+rd_:"",v=>{if(v)[rs_,rd_]=v.split("|");else rd_="";drawRooms()})}
 function availBox(){
  const m={};DB.rooms.forEach(r=>{const k=r.state+"|"+r.district;m[k]=(m[k]||0)+1});
- const list=Object.keys(m).sort().map(k=>{const [st,d]=k.split("|");return `<div class="rm">🟢 <b>${esc(d)}</b><div>${esc(st)} • ${m[k]} ${L("rooms available","रूम उपलब्ध")}</div></div>`}).join("");
- return `<details style="margin:0 0 14px"><summary class="gold" style="display:block;list-style:none;text-align:center;padding:14px;border-radius:18px;cursor:pointer">🟢 ${L("Available rooms","उपलब्ध रूम")} ▾</summary>${list||`<div class="rm">${L("No rooms available yet","अभी कोई रूम उपलब्ध नहीं")}</div>`}<p>${L("To see a room, choose your state and district below.","रूम देखने के लिए नीचे अपना राज्य और जिला चुनें।")}</p></details>`;
+ const list=Object.keys(m).sort().map(k=>{const [st,d]=k.split("|");return `<div class="rm">${tile("room")}<b>${esc(d)}</b><div>${esc(st)} • ${m[k]} ${L("rooms available","रूम उपलब्ध")}</div></div>`}).join("");
+ return `<details style="margin:0 0 14px"><summary class="gold" style="display:block;list-style:none;text-align:center;padding:14px;border-radius:18px;cursor:pointer">${ico("room")} ${L("Available rooms","उपलब्ध रूम")} ▾</summary>${list||`<div class="rm">${L("No rooms available yet","अभी कोई रूम उपलब्ध नहीं")}</div>`}<p>${L("To see a room, choose your state and district below.","रूम देखने के लिए नीचे अपना राज्य और जिला चुनें।")}</p></details>`;
 }
-function askRoom(id){const r=DB.rooms.find(x=>x.id==id);askPin();document.querySelector("#payBox [name=room]").value=r.location+", "+r.district+", "+r.state}
 function drawRooms(){
  const el=document.getElementById("rooms");if(!el)return;
  const list=DB.rooms.filter(r=>(!rs_||r.state==rs_)&&(!rd_||r.district==rd_));
- el.innerHTML=`<div><button onclick="closeRooms()" style="width:auto">‹ ${L("Home","होम")}</button><h2>🏠 ${L("Find my room","अपना रूम खोजें")}</h2>`+availBox()+(!me()?
- `<div class="rm"><p>${L("Register with your phone number or Gmail.","फ़ोन नंबर या Gmail से रजिस्टर करें।")}</p><input id="rid" placeholder="${L("Phone or Gmail","फ़ोन या Gmail")}"><button class="gold" onclick="joinRoom()">${L("Register","रजिस्टर करें")}</button></div>`:
+ el.innerHTML=`<div><button onclick="closeRooms()" style="width:auto">‹ ${L("Home","होम")}</button><h2>${tile("room","#f59e0b","#f97316")}${L("Find my room","अपना रूम खोजें")}</h2>`+availBox()+
  `<button class="sel2" onclick="pickState()"><small>${L("State","राज्य")}</small>${esc(rs_||L("All states","सभी राज्य"))} ▾</button><button class="sel2" onclick="pickDist()"><small>${L("District","जिला")}</small>${esc(rd_||L("All districts","सभी जिले"))} ▾</button><p>${rmsg||list.length+" "+L("vacant rooms","खाली रूम")}</p>`+
- (list.map(r=>{const p=rPaid[r.id];return `<div class="rm"><b>📍 ${esc(r.location)}</b><div>${esc(r.district)}, ${esc(r.state)}</div><div>${r.rent?"₹"+esc(r.rent)+" / "+L("month","महीना"):""} ${esc(r.info||"")}</div>${p?`<p>👤 ${esc(p.owner)}<br><a href="tel:${esc(p.phone)}">📞 ${esc(p.phone)}</a></p>`:`<p>🔒 ${L("Owner and mobile number are premium","मालिक और मोबाइल नंबर प्रीमियम में")}</p><button class="gold" onclick="askRoom(${Number(r.id)})">${L("Select room and ask for PIN","यह रूम चुनें और PIN माँगें")}</button>`}</div>`}).join("")||`<div class="rm">${L("No vacant room here yet. Try another district.","यहाँ अभी कोई रूम नहीं है। दूसरा जिला चुनें।")}</div>`)+
- `<div class="rm"><b>⭐ ${L("Premium","प्रीमियम")}</b><p>${esc(me())}</p><input id="rpin" placeholder="${L("PIN from admin","एडमिन से मिला PIN")}" autocapitalize="characters"><button class="gold" onclick="unlock()">${L("Unlock numbers","नंबर देखें")}</button><button onclick="askPin()">${L("Ask admin for PIN","एडमिन से PIN माँगें")}</button>${payBox()}<button onclick="store('ssRoom','');rPaid={};drawRooms()">${L("Change number or Gmail","नंबर या Gmail बदलें")}</button></div>`)+`</div>`;
+ (list.map(r=>`<div class="rm"><b>${tile("pin","#e5484d","#f97316")}${esc(r.location)}</b><div>${esc(r.district)}, ${esc(r.state)}</div><div>${r.rent?"₹"+esc(r.rent)+" / "+L("month","महीना"):""} ${esc(r.info||"")}</div>${r.phone?`<p>${tile("user","#7B61FF","#d946ef")}${esc(r.owner)}<br><a href="tel:${esc(r.phone)}">${tile("phone")}${esc(r.phone)}</a></p>`:""}</div>`).join("")||`<div class="rm">${L("No vacant room here yet. Try another district.","यहाँ अभी कोई रूम नहीं है। दूसरा जिला चुनें।")}</div>`)+btn("save",L("Terms and safety: read or listen","नियम और सुरक्षा: पढ़ें या सुनें"),"openTerms()","termsbtn")+`</div>`;
 }
-if(new URLSearchParams(location.search).has("sent")){history.replaceState(history.state,"",location.pathname);alarmBox(L("Request sent. Admin will check your payment and send your PIN.","Request भेज दी गई। एडमिन payment जाँचकर PIN भेजेंगे।"))}
 let prompt_=null;
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();prompt_=e});
 function installApp(){
@@ -963,4 +975,62 @@ function shareApp(){
 }
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+addEventListener("pointerdown",e=>{if(!e.target.closest("button,a,summary")||e.target.closest("nav#nav"))return;const d=document.createElement("span");d.className="tap";d.style.left=e.clientX+"px";d.style.top=e.clientY+"px";document.body.appendChild(d);setTimeout(()=>d.remove(),650)});
+const TERMS={"hi": [["StudySaath क्या है", "यह पढ़ाई, पैसे, दिनचर्या संभालने और रूम खोजने में मदद करने वाला ऐप है। यह अभी शुरुआती वर्ज़न है।"], ["आपका डेटा", "आपकी हिसाब और पढ़ाई की एंट्री इसी फ़ोन में रहती है। ब्राउज़र का डेटा मिटाने पर वे मिट सकती हैं, इसलिए बैकअप रखें।"], ["रूम की सूची", "रूम की जानकारी मालिक या एडमिन देते हैं। सूची में होना रूम या मालिक की गारंटी नहीं है।"], ["सुरक्षा", "रूम खुद जाकर देखें और मालिक की पहचान जाँचें। देखे बिना कोई एडवांस न भेजें। संभव हो तो किसी भरोसेमंद व्यक्ति को साथ ले जाएँ।"], ["मालिक का नंबर", "नंबर सिर्फ़ रूम के बारे में बात करने के लिए इस्तेमाल करें। उसे आगे न फैलाएँ और किसी को परेशान न करें।"], ["पैसा और एग्रीमेंट", "किराया, एडवांस और एग्रीमेंट आपके और मालिक के बीच है। StudySaath दलाल नहीं है और इस लेन-देन की ज़िम्मेदारी नहीं लेता।"], ["अलार्म और टाइमर", "अलार्म ऐप के स्क्रीन पर खुले रहने पर ही बजता है। ज़रूरी काम के लिए फ़ोन की घड़ी भी लगाएँ।"], ["संपर्क", "गलत लिस्टिंग या शिकायत के लिए 7250125733, rxxyadav2@gmail.com पर बताएँ।"]], "en": [["What StudySaath is", "An app that helps you manage study, money and routine, and look for a room. This is an early version."], ["Your data", "Your money and study entries stay on this phone. Clearing browser data can erase them, so keep a backup."], ["Room listings", "Room details come from owners or the admin. A listing is not a guarantee of the room or the owner."], ["Your safety", "Visit the room yourself and check the owner's identity. Never send an advance without seeing it. Take a trusted person along if you can."], ["Owner's number", "Use it only to talk about the room. Do not share it further or trouble anyone."], ["Money and agreement", "Rent, advance and agreement are between you and the owner. StudySaath is not a broker and takes no responsibility for the transaction."], ["Alarms and timers", "Alarms ring only while the app is open on screen. Use your phone clock for anything important."], ["Contact", "Report a wrong listing or a complaint to 7250125733, rxxyadav2@gmail.com."]]};
+// ---------- My account: Privacy, Terms, Help sunne ke liye speaker ----------
+function markSay(k){reading=k;document.querySelectorAll(".spk").forEach(b=>{const on=b.dataset.say==k;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)})}
+function sayCard(b){
+ const k=b.dataset.say;
+ if(k=="Terms"){stopTerms();openTerms();if(tts)playTerms();return}
+ const again=reading==k;stopTerms();if(again)return;
+ const d=b.parentNode.querySelector("details");d.open=true;
+ if(!tts)return toast(L("This browser cannot read aloud.","यह ब्राउज़र पढ़कर नहीं सुना सकता।"));
+ const code=lang=="hi"?"hi-IN":"en-IN",voice=bestVoice(code);
+ if(!voice&&tVoices.length)return alert(TUI[lang][5]);
+ const parts=(d.querySelector("summary").textContent+(lang=="hi"?"। ":". ")+d.querySelector("p").textContent).match(/[^.।?!]+[.।?!]*/g).map(x=>x.trim()).filter(Boolean);
+ const run=tRun;markSay(k);
+ const next=n=>{if(run!=tRun)return;if(n>=parts.length)return markSay("");
+  const u=new SpeechSynthesisUtterance(parts[n]);u.lang=code;if(voice)u.voice=voice;u.rate=.93;u.pitch=1;
+  u.onend=()=>next(n+1);u.onerror=()=>{if(run==tRun)markSay("")};speechSynthesis.speak(u)};
+ next(0)}
+const termsLang=()=>lang;
+// ---------- premium terms + voice reader ----------
+const TUI={hg:["Niyam aur sharten","Sunein","Rokein","Band karein","Aakhri badlav: 2 January 2027","Is phone me Hindi awaaz nahi mili. Phone ki Text-to-speech setting me Hindi voice download karein."],
+hi:["नियम और शर्तें","सुनें","रोकें","बंद करें","आख़िरी बदलाव: 2 जनवरी 2027","इस फ़ोन में हिन्दी आवाज़ नहीं मिली। फ़ोन की Text-to-speech सेटिंग में हिन्दी आवाज़ डाउनलोड करें।"],
+en:["Terms and Conditions","Listen","Stop","Close","Last updated: 2 January 2027","No English voice was found on this phone. Download one in your phone's text-to-speech settings."]};
+let tRun=0,tVoices=[];
+const tts="speechSynthesis" in window;
+const loadVoices=()=>{tVoices=tts?speechSynthesis.getVoices():[]};
+if(tts){loadVoices();speechSynthesis.addEventListener?.("voiceschanged",loadVoices)}
+// phone me maujood sabse saaf (natural) awaaz chunta hai
+function bestVoice(code){loadVoices();const score=v=>(/natural|neural|premium|enhanced|wavenet|online/i.test(v.name)?6:0)+(/google|siri/i.test(v.name)?2:0)-(/espeak|compact/i.test(v.name)?6:0)+(v.lang.replace("_","-")==code?3:0);
+ const list=tVoices.filter(v=>v.lang.slice(0,2).toLowerCase()==code.slice(0,2)).sort((a,b)=>score(b)-score(a));return list[0]}
+function tState(on){const w=document.getElementById("terms");if(!w)return;const b=w.querySelector(".tv");if(!b)return;b.classList.toggle("on",on);b.querySelector("b").textContent=TUI[termsLang()][on?2:1];b.setAttribute("aria-pressed",on);if(!on)w.querySelectorAll("article").forEach(a=>a.classList.remove("now"))}
+function stopTerms(){tRun++;if(tts)speechSynthesis.cancel();tState(false);markSay("")}
+// mobile number aur email ko ek-ek karke bolne ke liye
+const HI_ABC="ए बी सी डी ई एफ़ जी एच आई जे के एल एम एन ओ पी क्यू आर एस टी यू वी डब्ल्यू एक्स वाई ज़ेड".split(" ");
+function spell(t,hi){const one=s=>[...s].map(c=>/[a-z]/i.test(c)?(hi?HI_ABC[c.toLowerCase().charCodeAt(0)-97]:c.toUpperCase()):c=="."?(hi?"डॉट":"dot"):c).join(", ");
+ return t.replace(/([\w.+-]+)@gmail\.com/gi,(m,u)=>one(u)+(hi?", ऐट द रेट, जीमेल डॉट कॉम":", at the rate, gmail dot com")).replace(/\d{10}/g,one)}
+function playTerms(){
+ const w=document.getElementById("terms");if(w.querySelector(".tv.on"))return stopTerms();
+ const lg=termsLang(),code=lg=="en"?"en-IN":"hi-IN",voice=bestVoice(code);
+ if(!voice&&tVoices.length)return alert(TUI[lg][5]);
+ // Hinglish me Hindi awaaz Devanagari text padhti hai, taaki bolna saaf lage
+ const parts=[];TERMS[lg=="en"?"en":"hi"].forEach((s,i)=>spell(s[0]+". "+s[1],lg!="en").match(/[^.।?!]+[.।?!]*/g).forEach(x=>x.trim()&&parts.push([i,x.trim()])));
+ stopTerms();const run=++tRun;tState(true);
+ const next=n=>{if(run!=tRun)return;if(n>=parts.length)return tState(false);
+  const [i,text]=parts[n],u=new SpeechSynthesisUtterance(text);u.lang=code;if(voice)u.voice=voice;u.rate=.93;u.pitch=1;
+  u.onstart=()=>{if(run!=tRun)return;const all=w.querySelectorAll("article");all.forEach((a,k)=>{if(k==i&&!a.classList.contains("now"))a.scrollIntoView({block:"nearest",behavior:"smooth"});a.classList.toggle("now",k==i)})};
+  u.onend=()=>next(n+1);u.onerror=()=>{if(run==tRun)stopTerms()};speechSynthesis.speak(u)};
+ next(0)}
+function closeTerms(){stopTerms();document.getElementById("terms")?.remove()}
+function openTerms(){
+ closeTerms();const lg=termsLang(),ui=TUI[lg],w=document.createElement("div");w.id="terms";w.setAttribute("role","dialog");w.setAttribute("aria-label",ui[0]);
+ w.innerHTML=`<div><header><span class="seal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4"/></svg></span><h2>${ui[0]}</h2><small>${ui[4]}</small></header>
+ ${tts?`<button type="button" class="tv" aria-pressed="false" onclick="playTerms()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 010 6M18.500 6.500a8 8 0 010 11"/></svg><b>${ui[1]}</b><span class="eq"><i></i><i></i><i></i><i></i></span></button>`:""}
+ <section>${TERMS[lg].map((s,i)=>`<article><em>${i+1}</em><div><h4>${s[0]}</h4><p>${s[1]}</p></div></article>`).join("")}</section>
+ <button type="button" class="tc" onclick="closeTerms()">${ui[3]}</button></div>`;
+ document.body.appendChild(w);}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stopTerms()});
+addEventListener("pagehide",stopTerms);
 </script></body></html>
